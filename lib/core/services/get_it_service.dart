@@ -17,12 +17,24 @@ import '../../features/main/data/repo/ClientSearchDropDownRepoImp.dart';
 import '../../features/main/domain/repo/ClientSearchDropDown_repo.dart';
 import '../../features/transactions/domain/repo/transaction_repo.dart';
 import 'database_service.dart';
+import 'local_backup_service.dart';
+import 'local_database/local_database_provider.dart';
 import 'local_database_service.dart';
+import 'support_purchase_service.dart';
 
 final getIt = GetIt.instance;
 
 setupSingltonGetIt() async {
-  getIt.registerSingleton<DatabaseService>(LocalDatabaseService());
+  final localDatabaseProvider = LocalDatabaseProvider();
+  getIt.registerSingleton<LocalDatabaseProvider>(localDatabaseProvider);
+  getIt.registerSingleton<LocalDatabaseService>(
+    LocalDatabaseService(provider: localDatabaseProvider),
+  );
+  getIt.registerSingleton<DatabaseService>(getIt.get<LocalDatabaseService>());
+  getIt.registerSingleton<LocalBackupService>(
+    LocalBackupService(databaseProvider: localDatabaseProvider),
+  );
+  getIt.registerSingleton<SupportPurchaseService>(SupportPurchaseService());
   getIt.registerSingleton<AuthRepo>(
     AuthRepoImp(databaseService: getIt.get<DatabaseService>()),
   );

@@ -41,6 +41,9 @@ class ServerFailure extends Failure {
         return const ServerFailure(
           errMessage: "حدث خطأ غير متوقع، يرجى المحاولة لاحقًا.",
         );
+      case DioExceptionType.transformTimeout:
+        // TODO: Handle this case.
+        throw UnimplementedError();
     }
   }
 

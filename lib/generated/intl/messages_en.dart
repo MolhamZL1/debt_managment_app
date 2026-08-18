@@ -218,7 +218,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "transactions": MessageLookupByLibrary.simpleMessage("Transactions"),
         "unknown": MessageLookupByLibrary.simpleMessage("Unknown"),
         "versionLabel":
-            MessageLookupByLibrary.simpleMessage("Sajilha version 1.0.0"),
+            MessageLookupByLibrary.simpleMessage("Sajilha version 2.0.0"),
         "versionShort": MessageLookupByLibrary.simpleMessage("Version"),
         "whatMakesAppDifferent": MessageLookupByLibrary.simpleMessage(
             "What makes the app different"),

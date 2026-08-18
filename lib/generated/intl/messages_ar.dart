@@ -216,7 +216,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "transactions": MessageLookupByLibrary.simpleMessage("التحويلات"),
         "unknown": MessageLookupByLibrary.simpleMessage("غير معروف"),
         "versionLabel":
-            MessageLookupByLibrary.simpleMessage("سجّلها الإصدار 1.0.0"),
+            MessageLookupByLibrary.simpleMessage("سجّلها الإصدار 2.0.0"),
         "versionShort": MessageLookupByLibrary.simpleMessage("الإصدار"),
         "whatMakesAppDifferent":
             MessageLookupByLibrary.simpleMessage("ما يميز التطبيق"),

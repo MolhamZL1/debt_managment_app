@@ -4,7 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../cubits/language/language_cubit.dart';
 
 class LanguageOptionTile extends StatelessWidget {
-  const LanguageOptionTile({required this.language, required this.title});
+  const LanguageOptionTile({
+    super.key,
+    required this.language,
+    required this.title,
+  });
 
   final AppLanguage language;
   final String title;

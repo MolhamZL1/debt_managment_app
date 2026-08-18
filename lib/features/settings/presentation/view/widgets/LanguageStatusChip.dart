@@ -4,7 +4,7 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../cubits/language/language_cubit.dart';
 
 class LanguageStatusChip extends StatelessWidget {
-  const LanguageStatusChip({required this.language});
+  const LanguageStatusChip({super.key, required this.language});
 
   final AppLanguage language;
 

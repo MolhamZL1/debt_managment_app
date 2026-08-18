@@ -300,10 +300,10 @@ class S {
     );
   }
 
-  /// `Sajilha version 1.0.0`
+  /// `Sajilha version 2.0.0`
   String get versionLabel {
     return Intl.message(
-      'Sajilha version 1.0.0',
+      'Sajilha version 2.0.0',
       name: 'versionLabel',
       desc: '',
       args: [],
