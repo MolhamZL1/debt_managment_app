@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import 'package:debt_managment_app/core/errors/failures.dart';
-import 'package:debt_managment_app/core/services/database_service.dart';
+import 'package:debt_managment_app/core/services/local_database/core/database_service.dart';
 import 'package:debt_managment_app/features/transactions/data/models/transaction_model.dart';
 
 import 'package:debt_managment_app/features/transactions/domain/entities/transaction_entity.dart';

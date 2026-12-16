@@ -8,12 +8,19 @@ import '../../../domain/entities/client_entity.dart';
 import 'ClientStatus.dart';
 
 class ClientDetailsHeaderCard extends StatelessWidget {
-  const ClientDetailsHeaderCard({super.key, required this.clientEntity});
+  const ClientDetailsHeaderCard({
+    super.key,
+    required this.clientEntity,
+    this.onEdit,
+  });
   final ClientEntity clientEntity;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
     final l10n = S.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final actionTextColor = isDark ? AppColors.primaryLight : AppColors.primary;
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Padding(
@@ -31,9 +38,11 @@ class ClientDetailsHeaderCard extends StatelessWidget {
                         children: [
                           const Icon(Icons.phone_outlined, size: 16),
                           const SizedBox(width: 6),
-                          Text(
-                            clientEntity.phoneNumber ?? l10n.unknown,
-                            textDirection: TextDirection.ltr,
+                          Flexible(
+                            child: Text(
+                              clientEntity.phoneNumber ?? l10n.unknown,
+                              textDirection: TextDirection.ltr,
+                            ),
                           ),
                         ],
                       ),
@@ -42,9 +51,43 @@ class ClientDetailsHeaderCard extends StatelessWidget {
                         children: [
                           const Icon(Icons.location_on_outlined, size: 16),
                           const SizedBox(width: 6),
-                          Text(clientEntity.address ?? l10n.unknown),
+                          Flexible(
+                            child: Text(clientEntity.address ?? l10n.unknown),
+                          ),
                         ],
                       ),
+                      if (onEdit != null) ...[
+                        const SizedBox(height: 10),
+                        InkWell(
+                          onTap: onEdit,
+                          borderRadius: BorderRadius.circular(12),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 4,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.edit_outlined,
+                                  size: 15,
+                                  color: actionTextColor,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  l10n.editClientInfo,
+                                  style: TextStyle(
+                                    color: actionTextColor,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -68,11 +111,11 @@ class ClientDetailsHeaderCard extends StatelessWidget {
                           ),
                           child: Text(
                             l10n.call,
-                            style: const TextStyle(color: AppColors.primary),
+                            style: TextStyle(color: actionTextColor),
                           ),
                         ),
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       GestureDetector(
                         onTap: () {
                           openWhatsApp(context, clientEntity.phoneNumber!);
@@ -88,7 +131,7 @@ class ClientDetailsHeaderCard extends StatelessWidget {
                           ),
                           child: Text(
                             l10n.whatsapp,
-                            style: const TextStyle(color: AppColors.primary),
+                            style: TextStyle(color: actionTextColor),
                           ),
                         ),
                       ),
@@ -97,7 +140,7 @@ class ClientDetailsHeaderCard extends StatelessWidget {
                 ),
               ],
             ),
-            Divider(height: 40),
+            const Divider(height: 40),
             ClientStatus(clientEntity: clientEntity),
           ],
         ),

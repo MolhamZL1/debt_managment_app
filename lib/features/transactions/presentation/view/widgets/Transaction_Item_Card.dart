@@ -1,3 +1,4 @@
+import 'package:debt_managment_app/core/theme/app_colors.dart';
 import 'package:debt_managment_app/core/utils/currency_formatter.dart';
 import 'package:debt_managment_app/features/transactions/domain/entities/transaction_entity.dart';
 import 'package:debt_managment_app/generated/l10n.dart';
@@ -89,8 +90,9 @@ class TransactionPaymentItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const bg = Color(0xFFE8F5E9);
-    const fg = Color(0xFF2E7D32);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bg = AppColors.success.withOpacity(0.14);
+    final fg = isDark ? AppColors.primaryLight : AppColors.primary;
     final l10n = S.of(context);
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -103,7 +105,7 @@ class TransactionPaymentItem extends StatelessWidget {
           );
         },
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        leading: const CircleAvatar(
+        leading: CircleAvatar(
           backgroundColor: bg,
           child: Icon(Icons.arrow_downward, color: fg),
         ),

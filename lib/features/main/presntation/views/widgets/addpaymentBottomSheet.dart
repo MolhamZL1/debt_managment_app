@@ -9,9 +9,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
-import '../../../../../core/services/get_it_service.dart';
+import '../../../../../core/services/di/get_it_service.dart';
 import '../../../../../core/utils/custom_snack_bar.dart';
-import '../../../../settings/presentation/view/widgets/TextHeaderSettings.dart';
+import '../../../../settings/presentation/views/widgets/text_header_settings.dart';
 import '../../../domain/entities/ClientSearchDropDownEntity.dart';
 import 'ClientSearchField.dart';
 

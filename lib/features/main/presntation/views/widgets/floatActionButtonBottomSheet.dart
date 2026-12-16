@@ -1,3 +1,4 @@
+import 'package:debt_managment_app/core/theme/app_colors.dart';
 import 'package:debt_managment_app/features/clientes/presentation/cubits/fetch%20clients/fetch_clients_cubit.dart';
 import 'package:debt_managment_app/features/home/presentation/cubits/cubit/home_view_cubit.dart';
 import 'package:debt_managment_app/features/main/presntation/cubits/nav_bar/nav_bar_cubit.dart';
@@ -24,7 +25,7 @@ Future<dynamic> floatActionButtonBottomSheet(BuildContext parentContext) {
             title: l10n.addNewClient,
             subtitle: l10n.addClientSubtitle,
             leadingIcon: Icons.person_add,
-            color: Colors.yellow,
+            color: AppColors.accentGold,
             onTap: () async {
               Navigator.pop(sheetContext);
               final result = await addclientBottomSheet(parentContext);
@@ -37,7 +38,7 @@ Future<dynamic> floatActionButtonBottomSheet(BuildContext parentContext) {
             title: l10n.addNewDebt,
             subtitle: l10n.addDebtSubtitle,
             leadingIcon: Icons.sync_alt,
-            color: Colors.red,
+            color: AppColors.error,
             onTap: () async {
               Navigator.pop(sheetContext);
               final result = await adddebtBottomSheet(parentContext);
@@ -50,7 +51,7 @@ Future<dynamic> floatActionButtonBottomSheet(BuildContext parentContext) {
             title: l10n.addNewPayment,
             subtitle: l10n.addPaymentSubtitle,
             leadingIcon: Icons.monetization_on,
-            color: Colors.green,
+            color: AppColors.success,
             onTap: () async {
               Navigator.pop(sheetContext);
               final result = await addpaymentBottomSheet(parentContext);

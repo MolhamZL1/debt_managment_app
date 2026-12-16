@@ -1,3 +1,4 @@
+import 'package:debt_managment_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../generated/l10n.dart';
@@ -25,7 +26,7 @@ class ClientsSummaryRow extends StatelessWidget {
             title: l10n.indebtedClients,
             value: indebtedCount,
             icon: Icons.trending_up_rounded,
-            color: const Color(0xFFEF4444),
+            color: AppColors.error,
           ),
         ),
         const SizedBox(width: 8),
@@ -34,7 +35,7 @@ class ClientsSummaryRow extends StatelessWidget {
             title: l10n.nonIndebtedClients,
             value: nonIndebtedCount,
             icon: Icons.check_circle_rounded,
-            color: const Color(0xFF22C55E),
+            color: AppColors.success,
           ),
         ),
         const SizedBox(width: 8),
@@ -43,7 +44,7 @@ class ClientsSummaryRow extends StatelessWidget {
             title: l10n.total,
             value: totalClients,
             icon: Icons.group_rounded,
-            color: const Color(0xFF3B82F6),
+            color: AppColors.primary,
           ),
         ),
       ],

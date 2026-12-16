@@ -2,5 +2,6 @@
 class AppImages {
   AppImages._();
 
-  static const String imagesAppIcon = "assets/images/app_icon.png";
+  static const String imagesAppIcon = "assets/images/sajilhalogo.png";
+  static const String imagesSajilhaLogo = "assets/images/sajilhalogo.png";
 }

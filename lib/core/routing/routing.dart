@@ -1,7 +1,8 @@
 import 'package:debt_managment_app/features/auth/presentation/views/sign_in_view.dart';
 import 'package:debt_managment_app/features/auth/presentation/views/verf_code_view.dart';
+import 'package:debt_managment_app/features/notifications/presentation/views/notifications_view.dart';
 import 'package:debt_managment_app/features/onboarding/presentation/views/onboarding_view.dart';
-import 'package:debt_managment_app/features/settings/presentation/view/about_us_view.dart';
+import 'package:debt_managment_app/features/settings/presentation/views/about_us_view.dart';
 import 'package:flutter/material.dart';
 
 import '../../features/auth/presentation/views/check_code_reset_password.dart';
@@ -10,7 +11,7 @@ import '../../features/auth/presentation/views/reset_password_view.dart';
 import '../../features/auth/presentation/views/sign_up_view.dart';
 import '../../features/clientes/presentation/views/client_detelies_view.dart';
 import '../../features/main/presntation/views/main_view.dart';
-import '../../features/settings/presentation/view/help_view.dart';
+import '../../features/settings/presentation/views/help_view.dart';
 import '../../features/splash/splash_view.dart';
 
 Route<dynamic>? onGenerateRoute(RouteSettings settings) {
@@ -61,6 +62,8 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
       return MaterialPageRoute(builder: (_) => const HelpPage());
     case AboutUsPage.routename:
       return MaterialPageRoute(builder: (_) => const AboutUsPage());
+    case NotificationsView.routename:
+      return MaterialPageRoute(builder: (_) => const NotificationsView());
 
     default:
       return MaterialPageRoute(builder: (context) => Scaffold());

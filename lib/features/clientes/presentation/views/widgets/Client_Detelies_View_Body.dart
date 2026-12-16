@@ -8,8 +8,13 @@ import '../TransactionClientsView.dart';
 import 'ClientDetailsHeaderCard.dart';
 
 class ClientDeteliesViewBody extends StatelessWidget {
-  const ClientDeteliesViewBody({super.key, required this.clientEntity});
+  const ClientDeteliesViewBody({
+    super.key,
+    required this.clientEntity,
+    this.onEdit,
+  });
   final ClientEntity clientEntity;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +25,10 @@ class ClientDeteliesViewBody extends StatelessWidget {
         headerSliverBuilder:
             (context, innerBoxIsScrolled) => [
               SliverToBoxAdapter(
-                child: ClientDetailsHeaderCard(clientEntity: clientEntity),
+                child: ClientDetailsHeaderCard(
+                  clientEntity: clientEntity,
+                  onEdit: onEdit,
+                ),
               ),
               // SliverToBoxAdapter(
               //   child: ActionButtonsClientDetails(

@@ -1,4 +1,4 @@
-import 'package:debt_managment_app/core/services/local_storage_service.dart';
+import 'package:debt_managment_app/core/services/storage/local_storage_service.dart';
 import 'package:debt_managment_app/core/theme/app_colors.dart';
 import 'package:debt_managment_app/core/utils/app_images.dart';
 import 'package:debt_managment_app/core/utils/data.dart';
@@ -167,7 +167,9 @@ class _OnboardingViewState extends State<OnboardingView> {
                     decoration: BoxDecoration(
                       color:
                           index == _currentIndex
-                              ? AppColors.primary
+                              ? (isDark
+                                  ? AppColors.primaryLight
+                                  : AppColors.primary)
                               : AppColors.textGrey.withOpacity(.28),
                       borderRadius: BorderRadius.circular(100),
                     ),
@@ -209,6 +211,8 @@ class _OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final iconAccent = isDark ? AppColors.primaryLight : AppColors.primary;
     return LayoutBuilder(
       builder: (context, constraints) {
         return SingleChildScrollView(
@@ -221,10 +225,10 @@ class _OnboardingPage extends StatelessWidget {
                   width: 132,
                   height: 132,
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(.1),
+                    color: iconAccent.withOpacity(.12),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(page.icon, size: 58, color: AppColors.primary),
+                  child: Icon(page.icon, size: 58, color: iconAccent),
                 ),
                 const SizedBox(height: 36),
                 Text(
@@ -376,12 +380,13 @@ class _LegalLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return InkWell(
       onTap: () => launchUrl(Uri.parse(url)),
       child: Text(
         label,
-        style: const TextStyle(
-          color: AppColors.primary,
+        style: TextStyle(
+          color: isDark ? AppColors.primaryLight : AppColors.primary,
           fontWeight: FontWeight.w800,
           decoration: TextDecoration.underline,
         ),

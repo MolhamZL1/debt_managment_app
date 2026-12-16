@@ -1,4 +1,4 @@
-import 'package:debt_managment_app/core/services/get_it_service.dart';
+import 'package:debt_managment_app/core/services/di/get_it_service.dart';
 import 'package:debt_managment_app/features/auth/domain/repo/auth_repo.dart';
 import 'package:debt_managment_app/features/auth/presentation/cubits/sign%20up/sign_up_cubit.dart';
 import 'package:flutter/material.dart';

@@ -10,6 +10,7 @@ class PaymentItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Padding(
@@ -26,12 +27,15 @@ class PaymentItemCard extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: Color(0xFFE9F8F5),
+                      color: AppColors.success.withOpacity(0.14),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
                       "${formatCurrency(context, paymentEntity.amount)} دفعة",
-                      style: TextStyle(color: AppColors.success),
+                      style: TextStyle(
+                        color:
+                            isDark ? AppColors.primaryLight : AppColors.primary,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 8),

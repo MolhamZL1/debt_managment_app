@@ -1,18 +1,20 @@
+import 'package:debt_managment_app/features/clientes/domain/entities/client_entity.dart';
 import 'package:debt_managment_app/features/clientes/domain/repo/clientes_repo.dart';
 import 'package:debt_managment_app/features/clientes/presentation/cubits/delete%20client/delete_client_cubit.dart';
 import 'package:debt_managment_app/features/clientes/presentation/cubits/fetch%20client/fetch_client_cubit.dart';
+import 'package:debt_managment_app/features/clientes/presentation/views/widgets/edit_client_bottom_sheet.dart';
 import 'package:debt_managment_app/features/main/presntation/views/main_view.dart';
 import 'package:debt_managment_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/services/get_it_service.dart';
+import '../../../../core/services/di/get_it_service.dart';
 import '../../../../core/utils/show_err_dialog.dart';
 import '../../../../core/widgets/CustomErrorMessage.dart';
 import '../../../../core/widgets/CustomLoading.dart';
 import 'widgets/Client_Detelies_View_Body.dart';
 
-class ClientDeteliesView extends StatelessWidget {
+class ClientDeteliesView extends StatefulWidget {
   const ClientDeteliesView({
     super.key,
     required this.clinetId,
@@ -21,6 +23,13 @@ class ClientDeteliesView extends StatelessWidget {
   static const routename = "clientDetelies";
   final int clinetId;
   final String name;
+
+  @override
+  State<ClientDeteliesView> createState() => _ClientDeteliesViewState();
+}
+
+class _ClientDeteliesViewState extends State<ClientDeteliesView> {
+  bool _wasUpdated = false;
 
   Future<void> _confirmAndDelete(BuildContext context) async {
     final l10n = S.of(context);
@@ -49,7 +58,21 @@ class ClientDeteliesView extends StatelessWidget {
       return;
     }
 
-    context.read<DeleteClientCubit>().deleteClient(clinetId);
+    context.read<DeleteClientCubit>().deleteClient(widget.clinetId);
+  }
+
+  Future<void> _editClient(
+    BuildContext context,
+    ClientEntity clientEntity,
+  ) async {
+    final updated = await editClientBottomSheet(
+      context,
+      clientEntity: clientEntity,
+    );
+    if (updated == true && context.mounted) {
+      _wasUpdated = true;
+      context.read<FetchClientCubit>().fetchClient(widget.clinetId);
+    }
   }
 
   @override
@@ -60,7 +83,7 @@ class ClientDeteliesView extends StatelessWidget {
           create:
               (context) =>
                   FetchClientCubit(getIt.get<ClientesRepo>())
-                    ..fetchClient(clinetId),
+                    ..fetchClient(widget.clinetId),
         ),
         BlocProvider(
           create: (context) => DeleteClientCubit(getIt.get<ClientesRepo>()),
@@ -88,60 +111,87 @@ class ClientDeteliesView extends StatelessWidget {
         },
         builder: (context, deleteState) {
           final isDeleting = deleteState is DeleteClientLoading;
+          final l10n = S.of(context);
 
-          return Scaffold(
-            appBar: AppBar(
-              title: Text(name),
-              centerTitle: false,
-              actions: [
-                IconButton(
-                  onPressed:
-                      isDeleting ? null : () => _confirmAndDelete(context),
-                  icon:
-                      isDeleting
-                          ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                          : const Icon(Icons.delete_outlined),
-                ),
-              ],
-            ),
-            body: Stack(
-              children: [
-                AbsorbPointer(
-                  absorbing: isDeleting,
-                  child: BlocBuilder<FetchClientCubit, FetchClientState>(
-                    builder: (context, state) {
-                      if (state is FetchClientLoading) {
-                        return CustomLoading();
-                      } else if (state is FetchClientError) {
-                        return CustomErrorMessage(
-                          message: state.message,
-                          onReload:
-                              () => context
-                                  .read<FetchClientCubit>()
-                                  .fetchClient(clinetId),
-                        );
-                      } else if (state is FetchClientSuccess) {
-                        return ClientDeteliesViewBody(
-                          clientEntity: state.clientEntity,
-                        );
-                      } else {
-                        return const SizedBox();
-                      }
+          return PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, result) {
+              if (didPop || isDeleting) return;
+              Navigator.pop(context, _wasUpdated);
+            },
+            child: Scaffold(
+              appBar: AppBar(
+                title: Text(widget.name),
+                centerTitle: false,
+                actions: [
+                  BlocBuilder<FetchClientCubit, FetchClientState>(
+                    builder: (context, fetchState) {
+                      final client =
+                          fetchState is FetchClientSuccess
+                              ? fetchState.clientEntity
+                              : null;
+                      return IconButton(
+                        tooltip: l10n.editClientInfo,
+                        onPressed:
+                            isDeleting || client == null
+                                ? null
+                                : () => _editClient(context, client),
+                        icon: const Icon(Icons.edit_outlined),
+                      );
                     },
                   ),
-                ),
-                if (isDeleting)
-                  Positioned.fill(
-                    child: ColoredBox(
-                      color: Colors.black26,
-                      child: const Center(child: CircularProgressIndicator()),
+                  IconButton(
+                    tooltip: l10n.delete,
+                    onPressed:
+                        isDeleting ? null : () => _confirmAndDelete(context),
+                    icon:
+                        isDeleting
+                            ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                            : const Icon(Icons.delete_outlined),
+                  ),
+                ],
+              ),
+              body: Stack(
+                children: [
+                  AbsorbPointer(
+                    absorbing: isDeleting,
+                    child: BlocBuilder<FetchClientCubit, FetchClientState>(
+                      builder: (context, state) {
+                        if (state is FetchClientLoading) {
+                          return CustomLoading();
+                        } else if (state is FetchClientError) {
+                          return CustomErrorMessage(
+                            message: state.message,
+                            onReload:
+                                () => context
+                                    .read<FetchClientCubit>()
+                                    .fetchClient(widget.clinetId),
+                          );
+                        } else if (state is FetchClientSuccess) {
+                          return ClientDeteliesViewBody(
+                            clientEntity: state.clientEntity,
+                            onEdit:
+                                () => _editClient(context, state.clientEntity),
+                          );
+                        } else {
+                          return const SizedBox();
+                        }
+                      },
                     ),
                   ),
-              ],
+                  if (isDeleting)
+                    const Positioned.fill(
+                      child: ColoredBox(
+                        color: Colors.black26,
+                        child: Center(child: CircularProgressIndicator()),
+                      ),
+                    ),
+                ],
+              ),
             ),
           );
         },

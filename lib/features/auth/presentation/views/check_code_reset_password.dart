@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/services/get_it_service.dart';
+import '../../../../core/services/di/get_it_service.dart';
 import '../../domain/repo/auth_repo.dart';
 import '../cubits/check code reset password/check_code_reset_password_cubit.dart';
 import 'widgets/CheckCodeResetPasswordViewBody.dart';

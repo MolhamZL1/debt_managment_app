@@ -1,4 +1,4 @@
-import 'package:debt_managment_app/core/services/get_it_service.dart';
+import 'package:debt_managment_app/core/services/di/get_it_service.dart';
 import 'package:debt_managment_app/features/clientes/presentation/views/widgets/client_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

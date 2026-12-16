@@ -5,7 +5,7 @@ import 'package:debt_managment_app/features/clientes/domain/repo/transaction_cli
 import 'package:dio/dio.dart';
 
 import '../../../../core/models/debt_model.dart';
-import '../../../../core/services/database_service.dart';
+import '../../../../core/services/local_database/core/database_service.dart';
 import '../../../../core/utils/backend_endpoints.dart';
 
 class TransactionClientRepoImp implements TransactionClientRepo {

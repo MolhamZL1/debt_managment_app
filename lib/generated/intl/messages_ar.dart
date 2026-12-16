@@ -48,6 +48,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "amount": MessageLookupByLibrary.simpleMessage("المبلغ"),
         "appName": MessageLookupByLibrary.simpleMessage("سجّلها"),
         "appearance": MessageLookupByLibrary.simpleMessage("المظهر"),
+        "backupRemindersSection":
+            MessageLookupByLibrary.simpleMessage("تذكير النسخ الاحتياطي"),
         "backupResponsibility":
             MessageLookupByLibrary.simpleMessage("مسؤولية النسخ الاحتياطي"),
         "backupResponsibilityBody": MessageLookupByLibrary.simpleMessage(
@@ -80,6 +82,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "clientSearchError":
             MessageLookupByLibrary.simpleMessage("حدث خطأ أثناء البحث"),
         "clientUnit": MessageLookupByLibrary.simpleMessage("عميل"),
+        "clientUpdatedSuccessfully": MessageLookupByLibrary.simpleMessage(
+            "تم تحديث بيانات العميل بنجاح"),
         "clients": MessageLookupByLibrary.simpleMessage("العملاء"),
         "confirmDelete": MessageLookupByLibrary.simpleMessage("تأكيد الحذف"),
         "contactUs": MessageLookupByLibrary.simpleMessage("تواصل معنا"),
@@ -95,6 +99,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "delete": MessageLookupByLibrary.simpleMessage("حذف"),
         "deleteClientQuestion": MessageLookupByLibrary.simpleMessage(
             "هل أنت متأكد من حذف هذا العميل؟"),
+        "edit": MessageLookupByLibrary.simpleMessage("تعديل"),
+        "editClientInfo":
+            MessageLookupByLibrary.simpleMessage("تعديل بيانات العميل"),
         "emptyHomeSubtitle": MessageLookupByLibrary.simpleMessage(
             "ابدأ بإضافة أول عميل أو أول دين\nعن طريق الضغط على زر (+) في الاسفل ."),
         "emptyHomeTitle":
@@ -149,6 +156,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "noLogin": MessageLookupByLibrary.simpleMessage("لا يوجد تسجيل دخول"),
         "noLoginBody": MessageLookupByLibrary.simpleMessage(
             "لا يتم استخدام حسابات أو رموز وصول أو جلسات مصادقة في مسار التشغيل الحالي."),
+        "noNotifications":
+            MessageLookupByLibrary.simpleMessage("لا توجد إشعارات"),
+        "noNotificationsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "ستظهر هنا التنبيهات عند وجود ديون متأخرة أو تذكيرات بالنسخ الاحتياطي."),
         "noRegisteredDebts":
             MessageLookupByLibrary.simpleMessage("لا يوجد ديون مسجلة"),
         "noRegisteredPayments":
@@ -159,10 +170,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("غير المدينون"),
         "notIndebted": MessageLookupByLibrary.simpleMessage("غير مدين"),
         "note": MessageLookupByLibrary.simpleMessage("ملاحظة"),
+        "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
+        "notificationsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "تنبيهات الديون المتأخرة والنسخ الاحتياطي"),
         "optional": MessageLookupByLibrary.simpleMessage("( اختياري )"),
         "optionalNote":
             MessageLookupByLibrary.simpleMessage("ملاحظة (اختياري)"),
         "ourMission": MessageLookupByLibrary.simpleMessage("رسالتنا"),
+        "overdueDebtsSection":
+            MessageLookupByLibrary.simpleMessage("ديون متأخرة"),
         "pay": MessageLookupByLibrary.simpleMessage("تسديد"),
         "paymentAddedSuccessfully":
             MessageLookupByLibrary.simpleMessage("تم اضافة الدفعة بنجاح"),
@@ -215,6 +231,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalDebts": MessageLookupByLibrary.simpleMessage("إجمالي الديون"),
         "transactions": MessageLookupByLibrary.simpleMessage("التحويلات"),
         "unknown": MessageLookupByLibrary.simpleMessage("غير معروف"),
+        "updateClientFailed":
+            MessageLookupByLibrary.simpleMessage("فشل تحديث بيانات العميل"),
         "versionLabel":
             MessageLookupByLibrary.simpleMessage("سجّلها الإصدار 2.0.0"),
         "versionShort": MessageLookupByLibrary.simpleMessage("الإصدار"),

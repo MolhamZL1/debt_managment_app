@@ -14,6 +14,8 @@ class ClientStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = S.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final positiveTextColor = isDark ? AppColors.primaryLight : AppColors.primary;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.start,
@@ -35,20 +37,20 @@ class ClientStatus extends StatelessWidget {
                   )
                   : Text(
                     l10n.notIndebted,
-                    style: TextStyle(color: AppColors.primary),
+                    style: TextStyle(color: positiveTextColor),
                   ),
         ),
-        Spacer(),
+        const Spacer(),
         clientEntity.isDebt()
             ? _item(
               l10n.debts,
               formatCurrency(context, clientEntity.amount.abs()),
-              color: Color(0xFFE11D48),
+              color: const Color(0xFFE11D48),
             )
             : _item(
               l10n.balance,
               formatCurrency(context, clientEntity.amount.abs()),
-              color: Colors.green,
+              color: AppColors.success,
             ),
       ],
     );

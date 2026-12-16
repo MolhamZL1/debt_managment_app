@@ -1,5 +1,5 @@
 import 'package:debt_managment_app/core/functions/custom_validator.dart';
-import 'package:debt_managment_app/core/services/contact_picker_service.dart';
+import 'package:debt_managment_app/core/services/device/contact_picker_service.dart';
 import 'package:debt_managment_app/core/utils/custom_snack_bar.dart';
 import 'package:debt_managment_app/core/utils/show_err_dialog.dart';
 import 'package:debt_managment_app/features/clientes/domain/repo/clientes_repo.dart';
@@ -10,8 +10,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
-import '../../../../../core/services/get_it_service.dart';
-import '../../../../settings/presentation/view/widgets/TextHeaderSettings.dart';
+import '../../../../../core/services/di/get_it_service.dart';
+import '../../../../settings/presentation/views/widgets/text_header_settings.dart';
 
 Future<bool?> addclientBottomSheet(BuildContext parentContext) {
   final formKey = GlobalKey<FormBuilderState>();
@@ -225,20 +225,6 @@ Future<void> _fillFromContacts({
   showerrorDialog(
     context: context,
     title: 'تعذر اختيار جهة الاتصال',
-    description: _contactPickerErrorMessage(result.failure),
+    description: result.failure.userMessage,
   );
-}
-
-String _contactPickerErrorMessage(ContactPickerFailure? failure) {
-  return switch (failure) {
-    ContactPickerFailure.permissionDenied =>
-      'لم يتم منح صلاحية قراءة جهات الاتصال.',
-    ContactPickerFailure.permissionPermanentlyDenied =>
-      'صلاحية جهات الاتصال مرفوضة. افتح إعدادات التطبيق وفعّلها ثم حاول مرة أخرى.',
-    ContactPickerFailure.noPhoneNumber =>
-      'جهة الاتصال المختارة لا تحتوي على رقم هاتف.',
-    ContactPickerFailure.unsupported =>
-      'اختيار جهات الاتصال غير مدعوم على هذا الجهاز.',
-    _ => 'حدث خطأ غير متوقع أثناء قراءة جهة الاتصال.',
-  };
 }

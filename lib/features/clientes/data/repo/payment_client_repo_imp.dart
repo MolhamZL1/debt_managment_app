@@ -5,7 +5,7 @@ import 'package:debt_managment_app/core/models/payment_model.dart';
 import 'package:debt_managment_app/features/clientes/domain/repo/payment_client_repo.dart';
 import 'package:dio/dio.dart';
 
-import '../../../../core/services/database_service.dart';
+import '../../../../core/services/local_database/core/database_service.dart';
 import '../../../../core/utils/backend_endpoints.dart';
 
 class PaymentClientRepoImp implements PaymentClientRepo {

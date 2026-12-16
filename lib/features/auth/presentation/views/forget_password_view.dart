@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/services/get_it_service.dart';
+import '../../../../core/services/di/get_it_service.dart';
 import '../../domain/repo/auth_repo.dart';
 import '../cubits/forget password/forget_password_cubit.dart';
 import 'widgets/forget_password_view_body.dart';

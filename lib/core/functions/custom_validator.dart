@@ -62,6 +62,16 @@ class CustomValidator {
     ])(value);
   }
 
+  /// Validates a phone number only when non-empty, allowing optional clearing.
+  static String? optionalPhoneValidator(String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) return null;
+    return FormBuilderValidators.compose([
+      FormBuilderValidators.numeric(),
+      FormBuilderValidators.minLength(9),
+    ])(trimmed);
+  }
+
   static String? amountValidator(String? value) {
     return FormBuilderValidators.compose([
       FormBuilderValidators.required(),

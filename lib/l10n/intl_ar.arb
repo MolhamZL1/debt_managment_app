@@ -128,5 +128,15 @@
   "ourMission": "رسالتنا",
   "whatMakesAppDifferent": "ما يميز التطبيق",
   "contactUs": "تواصل معنا",
-  "versionShort": "الإصدار"
+  "versionShort": "الإصدار",
+  "notifications": "الإشعارات",
+  "notificationsSubtitle": "تنبيهات الديون المتأخرة والنسخ الاحتياطي",
+  "overdueDebtsSection": "ديون متأخرة",
+  "backupRemindersSection": "تذكير النسخ الاحتياطي",
+  "noNotifications": "لا توجد إشعارات",
+  "noNotificationsSubtitle": "ستظهر هنا التنبيهات عند وجود ديون متأخرة أو تذكيرات بالنسخ الاحتياطي.",
+  "edit": "تعديل",
+  "editClientInfo": "تعديل بيانات العميل",
+  "clientUpdatedSuccessfully": "تم تحديث بيانات العميل بنجاح",
+  "updateClientFailed": "فشل تحديث بيانات العميل"
 }

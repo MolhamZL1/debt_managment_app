@@ -48,6 +48,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "amount": MessageLookupByLibrary.simpleMessage("Amount"),
         "appName": MessageLookupByLibrary.simpleMessage("Sajilha"),
         "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
+        "backupRemindersSection":
+            MessageLookupByLibrary.simpleMessage("Backup reminders"),
         "backupResponsibility":
             MessageLookupByLibrary.simpleMessage("Backup responsibility"),
         "backupResponsibilityBody": MessageLookupByLibrary.simpleMessage(
@@ -80,6 +82,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "clientSearchError": MessageLookupByLibrary.simpleMessage(
             "An error occurred while searching"),
         "clientUnit": MessageLookupByLibrary.simpleMessage("client"),
+        "clientUpdatedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("Client updated successfully"),
         "clients": MessageLookupByLibrary.simpleMessage("Clients"),
         "confirmDelete": MessageLookupByLibrary.simpleMessage("Confirm delete"),
         "contactUs": MessageLookupByLibrary.simpleMessage("Contact us"),
@@ -95,6 +99,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "delete": MessageLookupByLibrary.simpleMessage("Delete"),
         "deleteClientQuestion": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to delete this client?"),
+        "edit": MessageLookupByLibrary.simpleMessage("Edit"),
+        "editClientInfo":
+            MessageLookupByLibrary.simpleMessage("Edit client info"),
         "emptyHomeSubtitle": MessageLookupByLibrary.simpleMessage(
             "Start by adding your first client or debt using the (+) button below."),
         "emptyHomeTitle":
@@ -151,6 +158,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "noLogin": MessageLookupByLibrary.simpleMessage("No login"),
         "noLoginBody": MessageLookupByLibrary.simpleMessage(
             "Accounts, access tokens, and authentication sessions are not used in the current local flow."),
+        "noNotifications":
+            MessageLookupByLibrary.simpleMessage("No notifications"),
+        "noNotificationsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Alerts will appear here when there are overdue debts or backup reminders."),
         "noRegisteredDebts":
             MessageLookupByLibrary.simpleMessage("No registered debts"),
         "noRegisteredPayments":
@@ -160,9 +171,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "nonIndebtedClients": MessageLookupByLibrary.simpleMessage("Clear"),
         "notIndebted": MessageLookupByLibrary.simpleMessage("Not indebted"),
         "note": MessageLookupByLibrary.simpleMessage("Note"),
+        "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+        "notificationsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Overdue debt alerts and backup reminders"),
         "optional": MessageLookupByLibrary.simpleMessage("(optional)"),
         "optionalNote": MessageLookupByLibrary.simpleMessage("Note (optional)"),
         "ourMission": MessageLookupByLibrary.simpleMessage("Our mission"),
+        "overdueDebtsSection":
+            MessageLookupByLibrary.simpleMessage("Overdue debts"),
         "pay": MessageLookupByLibrary.simpleMessage("Pay"),
         "paymentAddedSuccessfully":
             MessageLookupByLibrary.simpleMessage("Payment added successfully"),
@@ -217,6 +233,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalDebts": MessageLookupByLibrary.simpleMessage("Total debts"),
         "transactions": MessageLookupByLibrary.simpleMessage("Transactions"),
         "unknown": MessageLookupByLibrary.simpleMessage("Unknown"),
+        "updateClientFailed":
+            MessageLookupByLibrary.simpleMessage("Failed to update client"),
         "versionLabel":
             MessageLookupByLibrary.simpleMessage("Sajilha version 2.0.0"),
         "versionShort": MessageLookupByLibrary.simpleMessage("Version"),

@@ -14,6 +14,7 @@ abstract class BackendEndPoint {
   static const String clientes = '/api/client/index/';
   static const String clienteData = '/api/client/show/';
   static const String addClient = "/api/client/store";
+  static const String updateClient = '/local/clients/update/';
   static const String clientsSearch = '/api/client/search';
   static const String debtsClient = '/api/debts/client/';
   static const String deleteClient = '/api/client/destroy/';

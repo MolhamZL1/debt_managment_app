@@ -4,7 +4,7 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
 import '../../../../../generated/l10n.dart';
-import '../../../../../core/services/get_it_service.dart';
+import '../../../../../core/services/di/get_it_service.dart';
 import '../../../domain/entities/ClientSearchDropDownEntity.dart';
 import '../../../domain/repo/ClientSearchDropDown_repo.dart';
 

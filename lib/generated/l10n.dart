@@ -1349,6 +1349,106 @@ class S {
       args: [],
     );
   }
+
+  /// `Notifications`
+  String get notifications {
+    return Intl.message(
+      'Notifications',
+      name: 'notifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Overdue debt alerts and backup reminders`
+  String get notificationsSubtitle {
+    return Intl.message(
+      'Overdue debt alerts and backup reminders',
+      name: 'notificationsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Overdue debts`
+  String get overdueDebtsSection {
+    return Intl.message(
+      'Overdue debts',
+      name: 'overdueDebtsSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup reminders`
+  String get backupRemindersSection {
+    return Intl.message(
+      'Backup reminders',
+      name: 'backupRemindersSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No notifications`
+  String get noNotifications {
+    return Intl.message(
+      'No notifications',
+      name: 'noNotifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Alerts will appear here when there are overdue debts or backup reminders.`
+  String get noNotificationsSubtitle {
+    return Intl.message(
+      'Alerts will appear here when there are overdue debts or backup reminders.',
+      name: 'noNotificationsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit`
+  String get edit {
+    return Intl.message(
+      'Edit',
+      name: 'edit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit client info`
+  String get editClientInfo {
+    return Intl.message(
+      'Edit client info',
+      name: 'editClientInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Client updated successfully`
+  String get clientUpdatedSuccessfully {
+    return Intl.message(
+      'Client updated successfully',
+      name: 'clientUpdatedSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to update client`
+  String get updateClientFailed {
+    return Intl.message(
+      'Failed to update client',
+      name: 'updateClientFailed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

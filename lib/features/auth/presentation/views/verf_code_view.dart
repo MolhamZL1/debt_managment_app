@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/services/get_it_service.dart';
+import '../../../../core/services/di/get_it_service.dart';
 import '../../domain/repo/auth_repo.dart';
 import '../cubits/verfy email/verfy_email_cubit.dart';
 import 'widgets/verf_code_view_body.dart';

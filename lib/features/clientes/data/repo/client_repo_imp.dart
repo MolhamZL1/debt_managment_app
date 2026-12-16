@@ -6,7 +6,7 @@ import 'package:debt_managment_app/features/clientes/domain/entities/client_enti
 import 'package:debt_managment_app/features/clientes/domain/repo/clientes_repo.dart';
 import 'package:dio/dio.dart';
 
-import '../../../../core/services/database_service.dart';
+import '../../../../core/services/local_database/core/database_service.dart';
 
 class ClientRepoImp implements ClientesRepo {
   final DatabaseService databaseService;
@@ -24,7 +24,7 @@ class ClientRepoImp implements ClientesRepo {
         data: {"name": name, "address": address, "phone": phone},
       );
 
-      return Right(null);
+      return const Right(null);
     } catch (e) {
       if (e is DioException) {
         return Left(ServerFailure.fromDioError(e));
@@ -42,7 +42,7 @@ class ClientRepoImp implements ClientesRepo {
         rowid: clienteId.toString(),
       );
 
-      return Right(null);
+      return const Right(null);
     } catch (e) {
       if (e is DioException) {
         return Left(ServerFailure.fromDioError(e));
@@ -95,10 +95,18 @@ class ClientRepoImp implements ClientesRepo {
   }
 
   @override
-  Future<Either<Failure, void>> updateCliente(int clienteId) async {
+  Future<Either<Failure, void>> updateCliente({
+    required int clienteId,
+    String? phone,
+    String? address,
+  }) async {
     try {
-      await getCliente(clientId: clienteId);
-      return Right(null);
+      await databaseService.updateData(
+        endpoint: BackendEndPoint.updateClient,
+        rowid: clienteId.toString(),
+        data: {"phone": phone, "address": address},
+      );
+      return const Right(null);
     } catch (e) {
       if (e is DioException) {
         return Left(ServerFailure.fromDioError(e));

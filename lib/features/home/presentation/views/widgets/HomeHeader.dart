@@ -11,15 +11,15 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = S.of(context);
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 32, horizontal: 16),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+      decoration: const BoxDecoration(
         gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
           colors: [
+            Color(0xFF198E70),
             AppColors.primary,
-            AppColors.primary,
-            const Color.fromARGB(255, 143, 211, 162),
+            AppColors.primaryDark,
           ],
         ),
       ),
@@ -30,10 +30,10 @@ class HomeHeader extends StatelessWidget {
             l10n.totalDebts,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: Colors.white,
-              shadows: [
+              shadows: const [
                 Shadow(
                   offset: Offset(0, 2),
-                  color: Colors.black,
+                  color: Colors.black26,
                   blurRadius: 4,
                 ),
               ],

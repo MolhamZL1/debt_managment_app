@@ -1,4 +1,4 @@
-import '../../../../core/services/database_service.dart';
+import '../../../../core/services/local_database/core/database_service.dart';
 import '../../../../core/utils/backend_endpoints.dart';
 import '../../domain/entities/ClientSearchDropDownEntity.dart';
 import '../../domain/repo/ClientSearchDropDown_repo.dart';

@@ -4,10 +4,10 @@ import 'dart:developer';
 import 'package:dartz/dartz.dart';
 
 import 'package:debt_managment_app/core/errors/failures.dart';
-import 'package:debt_managment_app/core/services/database_service.dart';
-import 'package:debt_managment_app/core/services/local_storage_service.dart';
+import 'package:debt_managment_app/core/services/local_database/core/database_service.dart';
+import 'package:debt_managment_app/core/services/storage/local_storage_service.dart';
 import 'package:debt_managment_app/core/utils/backend_endpoints.dart';
-import 'package:debt_managment_app/core/services/token_storage.dart';
+import 'package:debt_managment_app/core/services/network/token_storage.dart';
 
 import 'package:dio/dio.dart';
 

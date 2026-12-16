@@ -4,7 +4,7 @@ import 'package:debt_managment_app/core/entities/debt_entity.dart';
 
 import 'package:debt_managment_app/core/errors/failures.dart';
 import 'package:debt_managment_app/core/models/debt_model.dart';
-import 'package:debt_managment_app/core/services/database_service.dart';
+import 'package:debt_managment_app/core/services/local_database/core/database_service.dart';
 import 'package:debt_managment_app/core/utils/backend_endpoints.dart';
 import 'package:dio/dio.dart';
 

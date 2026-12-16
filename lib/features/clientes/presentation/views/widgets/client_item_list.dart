@@ -1,8 +1,11 @@
+import 'package:debt_managment_app/core/theme/app_colors.dart';
 import 'package:debt_managment_app/core/utils/currency_formatter.dart';
 import 'package:debt_managment_app/features/clientes/domain/entities/client_entity.dart';
+import 'package:debt_managment_app/features/clientes/presentation/cubits/fetch%20clients/fetch_clients_cubit.dart';
 import 'package:debt_managment_app/features/clientes/presentation/views/client_detelies_view.dart';
 import 'package:debt_managment_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ClientItemList extends StatelessWidget {
   final ClientEntity clientEntity;
@@ -11,20 +14,30 @@ class ClientItemList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final balanceColor =
-        clientEntity.isDebt() ? Colors.red[100] : Colors.green[100];
-    final textbalanceColor = clientEntity.isDebt() ? Colors.red : Colors.green;
+        clientEntity.isDebt()
+            ? AppColors.error.withOpacity(0.14)
+            : AppColors.success.withOpacity(0.16);
+    final textbalanceColor =
+        clientEntity.isDebt()
+            ? AppColors.error
+            : (isDark ? AppColors.primaryLight : AppColors.primary);
     final l10n = S.of(context);
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
-        onTap: () {
-          Navigator.pushNamed(
+        onTap: () async {
+          final updated = await Navigator.pushNamed(
             context,
             ClientDeteliesView.routename,
             arguments: {"id": clientEntity.id, "name": clientEntity.name},
           );
+          if (updated == true && context.mounted) {
+            final cubit = context.read<FetchClientsCubit>();
+            cubit.fetchClients(category: cubit.currentCategory);
+          }
         },
         contentPadding: const EdgeInsets.all(12),
         title: Padding(

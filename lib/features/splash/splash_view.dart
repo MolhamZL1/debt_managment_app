@@ -1,4 +1,4 @@
-import 'package:debt_managment_app/core/services/local_storage_service.dart';
+import 'package:debt_managment_app/core/services/storage/local_storage_service.dart';
 import 'package:debt_managment_app/core/theme/app_colors.dart';
 import 'package:debt_managment_app/core/utils/app_images.dart';
 import 'package:debt_managment_app/features/main/presntation/views/main_view.dart';

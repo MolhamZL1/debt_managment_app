@@ -33,21 +33,24 @@ class HeaderClientsSection extends StatelessWidget {
             child: TextField(
               readOnly: true,
               onTap: () async {
-                ClientSearchDropDownEntity clientSearchDropDownEntity =
-                    await showSearch(
-                      context: context,
-                      delegate: ClientSearchDelegate(
-                        cubit: context.read<SearchCubit>(),
-                      ),
-                    );
-                Navigator.pushNamed(
+                final result = await showSearch(
+                  context: context,
+                  delegate: ClientSearchDelegate(
+                    cubit: context.read<SearchCubit>(),
+                  ),
+                );
+                if (result is! ClientSearchDropDownEntity || !context.mounted) {
+                  return;
+                }
+                final updated = await Navigator.pushNamed(
                   context,
                   ClientDeteliesView.routename,
-                  arguments: {
-                    'id': clientSearchDropDownEntity.id,
-                    'name': clientSearchDropDownEntity.name,
-                  },
+                  arguments: {'id': result.id, 'name': result.name},
                 );
+                if (updated == true && context.mounted) {
+                  final cubit = context.read<FetchClientsCubit>();
+                  cubit.fetchClients(category: cubit.currentCategory);
+                }
               },
               decoration: InputDecoration(
                 hintText: l10n.searchClientsHint,

@@ -1,5 +1,6 @@
 import 'package:debt_managment_app/core/routing/routing.dart';
-import 'package:debt_managment_app/core/services/get_it_service.dart';
+import 'package:debt_managment_app/core/services/di/get_it_service.dart';
+import 'package:debt_managment_app/core/services/notification/local_notification_service.dart';
 import 'package:debt_managment_app/core/theme/App_themes.dart';
 import 'package:debt_managment_app/features/settings/presentation/cubits/currency/currency_cubit.dart';
 import 'package:debt_managment_app/features/settings/presentation/cubits/language/language_cubit.dart';
@@ -11,11 +12,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:form_builder_validators/localization/l10n.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  setupSingltonGetIt();
+  await setupSingltonGetIt();
+  await MobileAds.instance.initialize();
+  try {
+    await NotificationService.instance.init();
+  } catch (_) {
+    // Keep app launch resilient if local notification init fails.
+  }
 
   runApp(
     MultiBlocProvider(
@@ -24,7 +32,7 @@ void main() {
         BlocProvider(create: (context) => LanguageCubit()),
         BlocProvider(create: (context) => CurrencyCubit()),
       ],
-      child: DebtManagmentApp(),
+      child: const DebtManagmentApp(),
     ),
   );
 }

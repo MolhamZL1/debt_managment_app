@@ -10,7 +10,11 @@ abstract class ClientesRepo {
     String? phone,
   });
   Future<Either<Failure, void>> deleteCliente(int clienteId);
-  Future<Either<Failure, void>> updateCliente(int clienteId);
+  Future<Either<Failure, void>> updateCliente({
+    required int clienteId,
+    String? phone,
+    String? address,
+  });
   Future<Either<Failure, List<ClientEntity>>> getAllClientes({
     required String category,
     int page = 1,

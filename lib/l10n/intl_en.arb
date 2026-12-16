@@ -128,5 +128,15 @@
   "ourMission": "Our mission",
   "whatMakesAppDifferent": "What makes the app different",
   "contactUs": "Contact us",
-  "versionShort": "Version"
+  "versionShort": "Version",
+  "notifications": "Notifications",
+  "notificationsSubtitle": "Overdue debt alerts and backup reminders",
+  "overdueDebtsSection": "Overdue debts",
+  "backupRemindersSection": "Backup reminders",
+  "noNotifications": "No notifications",
+  "noNotificationsSubtitle": "Alerts will appear here when there are overdue debts or backup reminders.",
+  "edit": "Edit",
+  "editClientInfo": "Edit client info",
+  "clientUpdatedSuccessfully": "Client updated successfully",
+  "updateClientFailed": "Failed to update client"
 }
