@@ -17,6 +17,8 @@ import '../../../features/main/domain/repo/ClientSearchDropDown_repo.dart';
 import '../../../features/notifications/data/repo/notifications_repo_imp.dart';
 import '../../../features/notifications/data/sources/overdue_notification_source.dart';
 import '../../../features/notifications/domain/repo/notifications_repo.dart';
+import '../../../features/reports/data/repo/reports_repo_imp.dart';
+import '../../../features/reports/domain/repo/reports_repo.dart';
 import '../../../features/settings/data/repo/settings_backup_repo_imp.dart';
 import '../../../features/settings/domain/repo/settings_backup_repo.dart';
 import '../../../features/support/data/repo/support_repo_imp.dart';
@@ -24,7 +26,9 @@ import '../../../features/support/domain/repo/support_repo.dart';
 import '../../../features/transactions/data/repo/transaction_repo_imp.dart';
 import '../../../features/transactions/domain/repo/transaction_repo.dart';
 import '../device/support_purchase_service.dart';
+import '../engagement/engagement_tracker.dart';
 import '../local_database/core/database_service.dart';
+import '../local_database/queries/local_report_queries.dart';
 import '../notification/local_notification_service.dart';
 import '../storage/local_backup_service.dart';
 
@@ -50,6 +54,7 @@ void registerFeatureDependencies(GetIt getIt) {
   getIt.registerSingleton<SupportRepo>(
     SupportRepoImp(
       supportPurchaseService: getIt.get<SupportPurchaseService>(),
+      engagementTracker: getIt.get<EngagementTracker>(),
     ),
   );
   getIt.registerSingleton<AuthRepo>(AuthRepoImp(databaseService: databaseService));
@@ -73,5 +78,8 @@ void registerFeatureDependencies(GetIt getIt) {
   );
   getIt.registerSingleton<HomeViewRepo>(
     HomeViewRepoImp(databaseService: databaseService),
+  );
+  getIt.registerSingleton<ReportsRepo>(
+    ReportsRepoImp(reportQueries: getIt.get<LocalReportQueries>()),
   );
 }

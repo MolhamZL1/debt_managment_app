@@ -1,18 +1,24 @@
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 
+import 'ads_data.dart';
+
+/// Resolves platform-appropriate AdMob unit IDs from [AdsData].
 class AdUnitIds {
-  AdUnitIds._();
+  const AdUnitIds._();
 
   static String get banner {
-    if (kDebugMode) {
-      // IDs الاختبار الرسمية من Google
+    if (!kReleaseMode) {
       return Platform.isAndroid
-          ? 'ca-app-pub-3940256099942544/9214589741'
-          : 'ca-app-pub-3940256099942544/2435281174';
+          ? AdsData.androidTestBannerId
+          : AdsData.iosTestBannerId;
     }
     return Platform.isAndroid
-        ? 'ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY' // بدّلها بالـ ID الحقيقي (Android)
-        : 'ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ'; // بدّلها بالـ ID الحقيقي (iOS)
+        ? AdsData.androidBannerId
+        : AdsData.iosBannerId;
   }
+
+  static bool get isBannerConfigured =>
+      !banner.contains('XXXXXXXXXXXXXXXX');
 }

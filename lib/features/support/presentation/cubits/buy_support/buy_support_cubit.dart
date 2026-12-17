@@ -30,36 +30,26 @@ class BuySupportCubit extends Cubit<BuySupportState> {
     );
   }
 
+  Future<void> restorePurchases() async {
+    if (state is BuySupportLoading || state is BuySupportPending) return;
+    emit(BuySupportLoading(productId: 'restore'));
+    final result = await _supportRepo.restorePurchases();
+    result.fold(
+      (failure) => emit(BuySupportError(message: failure.errMessage)),
+      (_) => emit(BuySupportInitial()),
+    );
+  }
+
   void _onPurchaseEvent(SupportPurchaseEvent event) {
     switch (event.type) {
       case SupportPurchaseEventType.pending:
-        emit(
-          BuySupportPending(
-            message: 'عملية الشراء قيد المعالجة.',
-            productId: event.productId,
-          ),
-        );
+        emit(BuySupportPending(message: 'عملية الشراء قيد المعالجة.', productId: event.productId));
       case SupportPurchaseEventType.purchased:
-        emit(
-          BuySupportSuccess(
-            message: 'شكراً لدعمك للتطبيق.',
-            productId: event.productId,
-          ),
-        );
+        emit(BuySupportSuccess(message: 'شكراً لدعمك للتطبيق.', productId: event.productId));
       case SupportPurchaseEventType.error:
-        emit(
-          BuySupportError(
-            message: event.message ?? 'فشلت عملية الشراء.',
-            productId: event.productId,
-          ),
-        );
+        emit(BuySupportError(message: event.message ?? 'فشلت عملية الشراء.', productId: event.productId));
       case SupportPurchaseEventType.canceled:
-        emit(
-          BuySupportCanceled(
-            message: 'تم إلغاء عملية الشراء.',
-            productId: event.productId,
-          ),
-        );
+        emit(BuySupportCanceled(message: 'تم إلغاء عملية الشراء.', productId: event.productId));
     }
   }
 

@@ -20,6 +20,13 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
+  static String m0(from, to) => "من ${from} إلى ${to}";
+
+  static String m1(current, total) => "صفحة ${current} من ${total}";
+
+  static String m2(name, debts, payments, balance) =>
+      "مرحباً ${name}،\nملخص حسابك في تطبيق سجّلها:\n• إجمالي الديون: ${debts}\n• إجمالي الدفعات: ${payments}\n• الرصيد الصافي: ${balance}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "Sign_in": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
@@ -44,8 +51,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "addPaymentSubtitle":
             MessageLookupByLibrary.simpleMessage("تسجيل دفعة جديدة لعميل"),
         "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+        "addressColumn": MessageLookupByLibrary.simpleMessage("العنوان"),
         "all": MessageLookupByLibrary.simpleMessage("الكل"),
         "amount": MessageLookupByLibrary.simpleMessage("المبلغ"),
+        "amountColumn": MessageLookupByLibrary.simpleMessage("المبلغ"),
         "appName": MessageLookupByLibrary.simpleMessage("سجّلها"),
         "appearance": MessageLookupByLibrary.simpleMessage("المظهر"),
         "backupRemindersSection":
@@ -55,6 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "backupResponsibilityBody": MessageLookupByLibrary.simpleMessage(
             "قد يؤدي حذف التطبيق أو بياناته من إعدادات النظام إلى حذف السجلات المحلية."),
         "balance": MessageLookupByLibrary.simpleMessage("الرصيد"),
+        "balanceColumn": MessageLookupByLibrary.simpleMessage("الرصيد"),
         "brandMission": MessageLookupByLibrary.simpleMessage(
             "نساعد الأفراد وأصحاب الأعمال الصغيرة على تسجيل الديون والدفعات بسرعة، ومتابعة الأرصدة بوضوح وبدون تعقيد."),
         "brandTagline": MessageLookupByLibrary.simpleMessage(
@@ -74,11 +84,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "clear": MessageLookupByLibrary.simpleMessage("صافي"),
         "clearField": MessageLookupByLibrary.simpleMessage("مسح"),
         "client": MessageLookupByLibrary.simpleMessage("العميل"),
+        "clientAccountStatement":
+            MessageLookupByLibrary.simpleMessage("كشف حساب عميل"),
         "clientAddedSuccessfully":
             MessageLookupByLibrary.simpleMessage("تمت إضافة العميل بنجاح"),
         "clientDeletedSuccessfully":
             MessageLookupByLibrary.simpleMessage("تم حذف العميل بنجاح"),
         "clientName": MessageLookupByLibrary.simpleMessage("اسم العميل"),
+        "clientNameColumn": MessageLookupByLibrary.simpleMessage("اسم العميل"),
         "clientSearchError":
             MessageLookupByLibrary.simpleMessage("حدث خطأ أثناء البحث"),
         "clientUnit": MessageLookupByLibrary.simpleMessage("عميل"),
@@ -89,9 +102,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "contactUs": MessageLookupByLibrary.simpleMessage("تواصل معنا"),
         "contactUsWhatsapp":
             MessageLookupByLibrary.simpleMessage("تواصل معنا على واتساب"),
+        "creditBalance": MessageLookupByLibrary.simpleMessage("له رصيد"),
+        "currencyColumn": MessageLookupByLibrary.simpleMessage("العملة"),
         "currencySyp": MessageLookupByLibrary.simpleMessage("ل.س"),
         "darkModeEnabled":
             MessageLookupByLibrary.simpleMessage("الوضع الداكن مفعل"),
+        "dateColumn": MessageLookupByLibrary.simpleMessage("التاريخ"),
+        "dateRange": MessageLookupByLibrary.simpleMessage("الفترة الزمنية"),
         "debt": MessageLookupByLibrary.simpleMessage("دين"),
         "debtSavedSuccessfully":
             MessageLookupByLibrary.simpleMessage("تم حفظ الدين بنجاح"),
@@ -106,6 +123,15 @@ class MessageLookup extends MessageLookupByLibrary {
             "ابدأ بإضافة أول عميل أو أول دين\nعن طريق الضغط على زر (+) في الاسفل ."),
         "emptyHomeTitle":
             MessageLookupByLibrary.simpleMessage("أهلاً بك في تطبيق سجلها"),
+        "exportReport": MessageLookupByLibrary.simpleMessage("تصدير التقرير"),
+        "exportStatement":
+            MessageLookupByLibrary.simpleMessage("تصدير كشف الحساب"),
+        "formatExcel": MessageLookupByLibrary.simpleMessage("Excel (.xlsx)"),
+        "formatPdf": MessageLookupByLibrary.simpleMessage("PDF"),
+        "fromToDates": m0,
+        "generatedAt": MessageLookupByLibrary.simpleMessage("تاريخ الإصدار"),
+        "generatingReport":
+            MessageLookupByLibrary.simpleMessage("جاري تجهيز التقرير..."),
         "genericError": MessageLookupByLibrary.simpleMessage("حدث خطأ"),
         "help": MessageLookupByLibrary.simpleMessage("المساعدة"),
         "helpCenter": MessageLookupByLibrary.simpleMessage("مركز المساعدة"),
@@ -141,12 +167,19 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("اختر لغة التطبيق"),
         "languageSystem": MessageLookupByLibrary.simpleMessage("لغة الجهاز"),
         "lastActivity": MessageLookupByLibrary.simpleMessage("آخر حركة"),
+        "lastTransactionColumn":
+            MessageLookupByLibrary.simpleMessage("آخر حركة"),
         "late": MessageLookupByLibrary.simpleMessage("متأخر"),
         "lightModeEnabled":
             MessageLookupByLibrary.simpleMessage("الوضع الفاتح مفعل"),
         "localStorage": MessageLookupByLibrary.simpleMessage("التخزين المحلي"),
         "localStorageBody": MessageLookupByLibrary.simpleMessage(
             "يتم حفظ البيانات في قاعدة بيانات محلية داخل الجهاز ولا يحتاج التطبيق إلى خادم لعرضها أو تعديلها."),
+        "maybeLater": MessageLookupByLibrary.simpleMessage("لاحقاً"),
+        "netBalanceLabel":
+            MessageLookupByLibrary.simpleMessage("الرصيد الصافي المتبقي"),
+        "netReceivablesLabel":
+            MessageLookupByLibrary.simpleMessage("صافي المستحقات"),
         "noActivityYet": MessageLookupByLibrary.simpleMessage("لا يوجد بعد"),
         "noClientTransactions":
             MessageLookupByLibrary.simpleMessage("لا يوجد ديون او دفعات مسجلة"),
@@ -166,33 +199,60 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("لا يوجد دفعات مسجلة"),
         "noTransactions":
             MessageLookupByLibrary.simpleMessage("لا يوجد تحويلات"),
+        "noTransactionsInRange": MessageLookupByLibrary.simpleMessage(
+            "لا توجد حركات مالية في الفترة المحددة"),
         "nonIndebtedClients":
             MessageLookupByLibrary.simpleMessage("غير المدينون"),
         "notIndebted": MessageLookupByLibrary.simpleMessage("غير مدين"),
         "note": MessageLookupByLibrary.simpleMessage("ملاحظة"),
+        "noteColumn": MessageLookupByLibrary.simpleMessage("الوصف / الملاحظة"),
         "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
         "notificationsSubtitle": MessageLookupByLibrary.simpleMessage(
             "تنبيهات الديون المتأخرة والنسخ الاحتياطي"),
+        "openFile": MessageLookupByLibrary.simpleMessage("فتح الملف"),
         "optional": MessageLookupByLibrary.simpleMessage("( اختياري )"),
         "optionalNote":
             MessageLookupByLibrary.simpleMessage("ملاحظة (اختياري)"),
         "ourMission": MessageLookupByLibrary.simpleMessage("رسالتنا"),
         "overdueDebtsSection":
             MessageLookupByLibrary.simpleMessage("ديون متأخرة"),
+        "pageOfPages": m1,
         "pay": MessageLookupByLibrary.simpleMessage("تسديد"),
         "paymentAddedSuccessfully":
             MessageLookupByLibrary.simpleMessage("تم اضافة الدفعة بنجاح"),
         "payments": MessageLookupByLibrary.simpleMessage("دفعات"),
+        "periodLabel": MessageLookupByLibrary.simpleMessage("الفترة"),
+        "phoneColumn": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الموبايل"),
         "privacyIntro": MessageLookupByLibrary.simpleMessage(
             "سجّلها يعمل محليًا حاليًا، لذلك تبقى بيانات العملاء والديون والدفعات على جهازك."),
         "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
         "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
             "كيف يحافظ التطبيق على بياناتك محليًا"),
+        "rangeAllTime": MessageLookupByLibrary.simpleMessage("كل الفترات"),
+        "rangeCustom": MessageLookupByLibrary.simpleMessage("فترة مخصصة"),
+        "rangeLast30Days": MessageLookupByLibrary.simpleMessage("آخر 30 يوماً"),
+        "rangeThisMonth": MessageLookupByLibrary.simpleMessage("هذا الشهر"),
+        "rateAppSubtitle": MessageLookupByLibrary.simpleMessage(
+            "تقييمك يساعدنا على تحسين التطبيق ووصوله للجميع"),
+        "rateAppTitle":
+            MessageLookupByLibrary.simpleMessage("قيّم تطبيق سجّلها"),
         "recentDebts": MessageLookupByLibrary.simpleMessage("اخر الديون"),
         "recentPayments": MessageLookupByLibrary.simpleMessage("اخر الدفعات"),
+        "reportFailed": MessageLookupByLibrary.simpleMessage(
+            "تعذر إنشاء التقرير أو مشاركته"),
+        "reportFormat": MessageLookupByLibrary.simpleMessage("صيغة التقرير"),
+        "reportSaveCanceled":
+            MessageLookupByLibrary.simpleMessage("تم إلغاء حفظ التقرير"),
+        "reportSavedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("تم حفظ التقرير بنجاح"),
+        "restorePurchases":
+            MessageLookupByLibrary.simpleMessage("استعادة المشتريات السابقة"),
         "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+        "runningBalanceColumn":
+            MessageLookupByLibrary.simpleMessage("الرصيد التراكمي"),
         "save": MessageLookupByLibrary.simpleMessage("حفظ"),
+        "saveFile": MessageLookupByLibrary.simpleMessage("حفظ الملف"),
         "searchByName": MessageLookupByLibrary.simpleMessage("ابحث بالاسم …"),
         "searchClientNameHint":
             MessageLookupByLibrary.simpleMessage("ابحث عن اسم العميل"),
@@ -200,12 +260,40 @@ class MessageLookup extends MessageLookupByLibrary {
             "البحث بالاسم أو رقم الهاتف..."),
         "searchGenericError": MessageLookupByLibrary.simpleMessage(
             "حدث خطأ ما، يرجى المحاولة مرة أخرى"),
+        "sendSummaryWhatsapp":
+            MessageLookupByLibrary.simpleMessage("إرسال ملخص عبر واتساب"),
         "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
         "settingsAppSection": MessageLookupByLibrary.simpleMessage("التطبيق"),
         "settingsHelpSection":
             MessageLookupByLibrary.simpleMessage("المساعدة والمعلومات"),
+        "settled": MessageLookupByLibrary.simpleMessage("مسدّد"),
+        "settledClientsLabel":
+            MessageLookupByLibrary.simpleMessage("العملاء المسددون"),
+        "shareFile": MessageLookupByLibrary.simpleMessage("مشاركة الملف"),
+        "shopSummaryReport":
+            MessageLookupByLibrary.simpleMessage("تقرير شامل للديون"),
+        "shopSummarySubtitle": MessageLookupByLibrary.simpleMessage(
+            "تصدير ملخص جميع العملاء والأرصدة (PDF / Excel)"),
         "startSearchTyping":
             MessageLookupByLibrary.simpleMessage("اكتب للبدء بالبحث…"),
+        "statementFilePrefix": MessageLookupByLibrary.simpleMessage("كشف_حساب"),
+        "statusColumn": MessageLookupByLibrary.simpleMessage("الحالة"),
+        "summaryFilePrefix":
+            MessageLookupByLibrary.simpleMessage("تقرير_الديون"),
+        "supportDevSubtitle": MessageLookupByLibrary.simpleMessage(
+            "مساهمة اختيارية تساعد على استمرار تطوير سجّلها"),
+        "supportDevTitle":
+            MessageLookupByLibrary.simpleMessage("ادعم تطوير التطبيق"),
+        "supportPromptAction":
+            MessageLookupByLibrary.simpleMessage("ادعم تطوير التطبيق"),
+        "supportPromptBody": MessageLookupByLibrary.simpleMessage(
+            "سجّلها وفّر عليك وقتك؟ دعمك البسيط يساعدنا نطوّر التطبيق باستمرار"),
+        "supportPromptTitle":
+            MessageLookupByLibrary.simpleMessage("سجّلها وفّر عليك وقتك؟"),
+        "supportSectionTitle":
+            MessageLookupByLibrary.simpleMessage("دعم التطبيق"),
+        "supportThankYou": MessageLookupByLibrary.simpleMessage(
+            "شكراً لدعمك المستمر لتطبيق سجّلها!"),
         "technicalSupport": MessageLookupByLibrary.simpleMessage("الدعم الفني"),
         "technicalSupportDescription": MessageLookupByLibrary.simpleMessage(
             "لأي استفسار أو اقتراح، يمكنك التواصل معنا عبر واتساب."),
@@ -229,7 +317,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "التطبيق مخصص لتسجيل ومتابعة الديون والدفعات بطريقة تنظيمية ولا يعد بديلًا عن الاستشارة القانونية أو المحاسبية."),
         "total": MessageLookupByLibrary.simpleMessage("إجمالي"),
         "totalDebts": MessageLookupByLibrary.simpleMessage("إجمالي الديون"),
+        "totalDebtsLabel":
+            MessageLookupByLibrary.simpleMessage("إجمالي الديون"),
+        "totalPaymentsLabel":
+            MessageLookupByLibrary.simpleMessage("إجمالي الدفعات"),
         "transactions": MessageLookupByLibrary.simpleMessage("التحويلات"),
+        "typeColumn": MessageLookupByLibrary.simpleMessage("النوع"),
         "unknown": MessageLookupByLibrary.simpleMessage("غير معروف"),
         "updateClientFailed":
             MessageLookupByLibrary.simpleMessage("فشل تحديث بيانات العميل"),
@@ -238,6 +331,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "versionShort": MessageLookupByLibrary.simpleMessage("الإصدار"),
         "whatMakesAppDifferent":
             MessageLookupByLibrary.simpleMessage("ما يميز التطبيق"),
-        "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب")
+        "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
+        "whatsappAttachHint": MessageLookupByLibrary.simpleMessage(
+            "لإرسال ملف PDF أو Excel كمرفق، استخدم زر «مشاركة الملف» أعلاه."),
+        "whatsappStatementSummary": m2
       };
 }

@@ -10,6 +10,8 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
 import '../../../../../core/services/di/get_it_service.dart';
+import '../../../../../core/services/engagement/engagement_milestone.dart';
+import '../../../../../core/services/engagement/engagement_prompt_coordinator.dart';
 import '../../../../../core/utils/custom_snack_bar.dart';
 import '../../../../settings/presentation/views/widgets/text_header_settings.dart';
 import '../../../domain/entities/ClientSearchDropDownEntity.dart';
@@ -38,6 +40,12 @@ Future<dynamic> addpaymentBottomSheet(BuildContext context) {
                 context,
                 massege: l10n.paymentAddedSuccessfully,
               );
+              if (context.mounted) {
+                getIt.get<EngagementPromptCoordinator>().onMilestoneCompleted(
+                  context,
+                  EngagementMilestone.paymentAdded,
+                );
+              }
             }
             if (state is AddPaymentError) {
               Navigator.pop(ctx);

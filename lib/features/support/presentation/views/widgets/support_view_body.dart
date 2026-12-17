@@ -1,13 +1,14 @@
 import 'package:debt_managment_app/core/utils/custom_snack_bar.dart';
 import 'package:debt_managment_app/core/utils/show_err_dialog.dart';
+import 'package:debt_managment_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../domain/entities/support_product_entity.dart';
 import '../../cubits/buy_support/buy_support_cubit.dart';
 import '../../cubits/fetch_support_products/fetch_support_products_cubit.dart';
+import 'support_error_view.dart';
 import 'support_header_card.dart';
-import 'support_item_card.dart';
+import 'support_products_list.dart';
 
 /// Body of the support bottom sheet handling product loading and purchase events.
 class SupportViewBody extends StatelessWidget {
@@ -17,6 +18,7 @@ class SupportViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = S.maybeOf(context);
     return BlocListener<BuySupportCubit, BuySupportState>(
       listener: _onPurchaseStateChanged,
       child: SingleChildScrollView(
@@ -33,79 +35,21 @@ class SupportViewBody extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 24),
                   child: Center(child: CircularProgressIndicator()),
                 ),
-                FetchSupportProductsError(:final message) => _buildError(
-                  context,
-                  message,
+                FetchSupportProductsError(:final message) => SupportErrorView(
+                  message: message,
                 ),
                 FetchSupportProductsSuccess(:final products) =>
-                  _buildProductsList(context, products),
+                  SupportProductsList(products: products),
                 FetchSupportProductsInitial() => const SizedBox.shrink(),
               },
+            ),
+            TextButton(
+              onPressed: () => context.read<BuySupportCubit>().restorePurchases(),
+              child: Text(l10n?.restorePurchases ?? 'استعادة المشتريات السابقة'),
             ),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildError(BuildContext context, String message) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(message, textAlign: TextAlign.center),
-          const SizedBox(height: 8),
-          TextButton.icon(
-            onPressed:
-                () => context.read<FetchSupportProductsCubit>().fetchProducts(),
-            icon: const Icon(Icons.refresh_rounded),
-            label: const Text('إعادة المحاولة'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildProductsList(
-    BuildContext context,
-    List<SupportProductEntity> products,
-  ) {
-    if (products.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 20),
-        child: Text(
-          'لم يتم العثور على منتجات الدعم. تأكد من إعدادها في Google Play Console.',
-          textAlign: TextAlign.center,
-        ),
-      );
-    }
-
-    return BlocBuilder<BuySupportCubit, BuySupportState>(
-      builder: (context, buyState) {
-        final isPurchasing =
-            buyState is BuySupportLoading || buyState is BuySupportPending;
-        final activeId = switch (buyState) {
-          BuySupportLoading(:final productId) => productId,
-          BuySupportPending(:final productId) => productId,
-          _ => null,
-        };
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: products
-              .map(
-                (product) => SupportItemCard(
-                  product: product,
-                  isLoading: isPurchasing && activeId == product.id,
-                  isDisabled: isPurchasing,
-                  onPressed:
-                      () =>
-                          context.read<BuySupportCubit>().buyProduct(product.id),
-                ),
-              )
-              .toList(),
-        );
-      },
     );
   }
 
@@ -119,9 +63,10 @@ class SupportViewBody extends StatelessWidget {
           description: message,
         );
       case BuySupportSuccess(:final message):
+        final msg = S.maybeOf(context)?.supportThankYou ?? message;
         Navigator.pop(context);
         if (target != null && target.mounted) {
-          customshowSnackBar(target, massege: message);
+          customshowSnackBar(target, massege: msg);
         }
       case BuySupportPending(:final message):
       case BuySupportCanceled(:final message):

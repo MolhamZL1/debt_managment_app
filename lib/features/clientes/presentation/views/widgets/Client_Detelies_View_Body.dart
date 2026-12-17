@@ -6,6 +6,7 @@ import '../DebtsClientView.dart';
 import '../PaidClientsView.dart';
 import '../TransactionClientsView.dart';
 import 'ClientDetailsHeaderCard.dart';
+import 'client_sliver_tab_bar_delegate.dart';
 
 class ClientDeteliesViewBody extends StatelessWidget {
   const ClientDeteliesViewBody({
@@ -13,6 +14,7 @@ class ClientDeteliesViewBody extends StatelessWidget {
     required this.clientEntity,
     this.onEdit,
   });
+
   final ClientEntity clientEntity;
   final VoidCallback? onEdit;
 
@@ -23,26 +25,16 @@ class ClientDeteliesViewBody extends StatelessWidget {
       length: 3,
       child: NestedScrollView(
         headerSliverBuilder:
-            (context, innerBoxIsScrolled) => [
+            (context, _) => [
               SliverToBoxAdapter(
                 child: ClientDetailsHeaderCard(
                   clientEntity: clientEntity,
                   onEdit: onEdit,
                 ),
               ),
-              // SliverToBoxAdapter(
-              //   child: ActionButtonsClientDetails(
-              //     onAddDebt: () {
-              //       adddebtBottomSheet(context);
-              //     },
-              //     onAddPayment: () {
-              //       addpaymentBottomSheet(context);
-              //     },
-              //   ),
-              // ),
               SliverPersistentHeader(
                 pinned: true,
-                delegate: _SliverTabBarDelegate(
+                delegate: ClientSliverTabBarDelegate(
                   TabBar(
                     tabs: [
                       Tab(text: l10n.debts),
@@ -57,47 +49,14 @@ class ClientDeteliesViewBody extends StatelessWidget {
           children: [
             DebtsClientView(clientId: clientEntity.id),
             PaidClientsView(clientId: clientEntity.id),
-            TransactionClientsView(clientId: clientEntity.id),
+            TransactionClientsView(
+              clientId: clientEntity.id,
+              clientName: clientEntity.name,
+              clientPhone: clientEntity.phoneNumber,
+            ),
           ],
         ),
       ),
     );
-  }
-}
-
-class _SliverTabBarDelegate extends SliverPersistentHeaderDelegate {
-  _SliverTabBarDelegate(this._tabBar);
-  final TabBar _tabBar;
-
-  @override
-  double get minExtent => _tabBar.preferredSize.height;
-  @override
-  double get maxExtent => _tabBar.preferredSize.height;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return Container(
-      color: Theme.of(context).scaffoldBackgroundColor,
-      child: Column(
-        children: [
-          Divider(
-            color:
-                Theme.of(context).brightness == Brightness.dark
-                    ? Colors.grey.shade800
-                    : Colors.grey.shade300,
-          ),
-          _tabBar,
-        ],
-      ),
-    );
-  }
-
-  @override
-  bool shouldRebuild(_SliverTabBarDelegate oldDelegate) {
-    return false;
   }
 }

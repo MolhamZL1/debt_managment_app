@@ -1449,6 +1449,607 @@ class S {
       args: [],
     );
   }
+
+  /// `Export report`
+  String get exportReport {
+    return Intl.message(
+      'Export report',
+      name: 'exportReport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Export statement`
+  String get exportStatement {
+    return Intl.message(
+      'Export statement',
+      name: 'exportStatement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All customers debt summary`
+  String get shopSummaryReport {
+    return Intl.message(
+      'All customers debt summary',
+      name: 'shopSummaryReport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Export all customers & balances summary (PDF / Excel)`
+  String get shopSummarySubtitle {
+    return Intl.message(
+      'Export all customers & balances summary (PDF / Excel)',
+      name: 'shopSummarySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customer account statement`
+  String get clientAccountStatement {
+    return Intl.message(
+      'Customer account statement',
+      name: 'clientAccountStatement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Report format`
+  String get reportFormat {
+    return Intl.message(
+      'Report format',
+      name: 'reportFormat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PDF`
+  String get formatPdf {
+    return Intl.message(
+      'PDF',
+      name: 'formatPdf',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Excel (.xlsx)`
+  String get formatExcel {
+    return Intl.message(
+      'Excel (.xlsx)',
+      name: 'formatExcel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Date range`
+  String get dateRange {
+    return Intl.message(
+      'Date range',
+      name: 'dateRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All time`
+  String get rangeAllTime {
+    return Intl.message(
+      'All time',
+      name: 'rangeAllTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Last 30 days`
+  String get rangeLast30Days {
+    return Intl.message(
+      'Last 30 days',
+      name: 'rangeLast30Days',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This month`
+  String get rangeThisMonth {
+    return Intl.message(
+      'This month',
+      name: 'rangeThisMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Custom range`
+  String get rangeCustom {
+    return Intl.message(
+      'Custom range',
+      name: 'rangeCustom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share file`
+  String get shareFile {
+    return Intl.message(
+      'Share file',
+      name: 'shareFile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open file`
+  String get openFile {
+    return Intl.message(
+      'Open file',
+      name: 'openFile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save file`
+  String get saveFile {
+    return Intl.message(
+      'Save file',
+      name: 'saveFile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send summary via WhatsApp`
+  String get sendSummaryWhatsapp {
+    return Intl.message(
+      'Send summary via WhatsApp',
+      name: 'sendSummaryWhatsapp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `To attach the PDF or Excel file directly, use Share file above.`
+  String get whatsappAttachHint {
+    return Intl.message(
+      'To attach the PDF or Excel file directly, use Share file above.',
+      name: 'whatsappAttachHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Generating report...`
+  String get generatingReport {
+    return Intl.message(
+      'Generating report...',
+      name: 'generatingReport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Report saved successfully`
+  String get reportSavedSuccessfully {
+    return Intl.message(
+      'Report saved successfully',
+      name: 'reportSavedSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Report save canceled`
+  String get reportSaveCanceled {
+    return Intl.message(
+      'Report save canceled',
+      name: 'reportSaveCanceled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to generate or share report`
+  String get reportFailed {
+    return Intl.message(
+      'Failed to generate or share report',
+      name: 'reportFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No transactions in the selected period`
+  String get noTransactionsInRange {
+    return Intl.message(
+      'No transactions in the selected period',
+      name: 'noTransactionsInRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Generated at`
+  String get generatedAt {
+    return Intl.message(
+      'Generated at',
+      name: 'generatedAt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Period`
+  String get periodLabel {
+    return Intl.message(
+      'Period',
+      name: 'periodLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From {from} to {to}`
+  String fromToDates(Object from, Object to) {
+    return Intl.message(
+      'From $from to $to',
+      name: 'fromToDates',
+      desc: '',
+      args: [from, to],
+    );
+  }
+
+  /// `Total debts`
+  String get totalDebtsLabel {
+    return Intl.message(
+      'Total debts',
+      name: 'totalDebtsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total payments`
+  String get totalPaymentsLabel {
+    return Intl.message(
+      'Total payments',
+      name: 'totalPaymentsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remaining net balance`
+  String get netBalanceLabel {
+    return Intl.message(
+      'Remaining net balance',
+      name: 'netBalanceLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Net receivables`
+  String get netReceivablesLabel {
+    return Intl.message(
+      'Net receivables',
+      name: 'netReceivablesLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Settled clients`
+  String get settledClientsLabel {
+    return Intl.message(
+      'Settled clients',
+      name: 'settledClientsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Date`
+  String get dateColumn {
+    return Intl.message(
+      'Date',
+      name: 'dateColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Type`
+  String get typeColumn {
+    return Intl.message(
+      'Type',
+      name: 'typeColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amount`
+  String get amountColumn {
+    return Intl.message(
+      'Amount',
+      name: 'amountColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Currency`
+  String get currencyColumn {
+    return Intl.message(
+      'Currency',
+      name: 'currencyColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Description / Note`
+  String get noteColumn {
+    return Intl.message(
+      'Description / Note',
+      name: 'noteColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Running balance`
+  String get runningBalanceColumn {
+    return Intl.message(
+      'Running balance',
+      name: 'runningBalanceColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Client name`
+  String get clientNameColumn {
+    return Intl.message(
+      'Client name',
+      name: 'clientNameColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone`
+  String get phoneColumn {
+    return Intl.message(
+      'Phone',
+      name: 'phoneColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address`
+  String get addressColumn {
+    return Intl.message(
+      'Address',
+      name: 'addressColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Status`
+  String get statusColumn {
+    return Intl.message(
+      'Status',
+      name: 'statusColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Last transaction`
+  String get lastTransactionColumn {
+    return Intl.message(
+      'Last transaction',
+      name: 'lastTransactionColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Balance`
+  String get balanceColumn {
+    return Intl.message(
+      'Balance',
+      name: 'balanceColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Page {current} of {total}`
+  String pageOfPages(Object current, Object total) {
+    return Intl.message(
+      'Page $current of $total',
+      name: 'pageOfPages',
+      desc: '',
+      args: [current, total],
+    );
+  }
+
+  /// `statement`
+  String get statementFilePrefix {
+    return Intl.message(
+      'statement',
+      name: 'statementFilePrefix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `debts_summary`
+  String get summaryFilePrefix {
+    return Intl.message(
+      'debts_summary',
+      name: 'summaryFilePrefix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Settled`
+  String get settled {
+    return Intl.message(
+      'Settled',
+      name: 'settled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Credit`
+  String get creditBalance {
+    return Intl.message(
+      'Credit',
+      name: 'creditBalance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hello {name},\nHere is your account summary from Sajilha:\n• Total debts: {debts}\n• Total payments: {payments}\n• Net balance: {balance}`
+  String whatsappStatementSummary(
+      Object name, Object debts, Object payments, Object balance) {
+    return Intl.message(
+      'Hello $name,\nHere is your account summary from Sajilha:\n• Total debts: $debts\n• Total payments: $payments\n• Net balance: $balance',
+      name: 'whatsappStatementSummary',
+      desc: '',
+      args: [name, debts, payments, balance],
+    );
+  }
+
+  /// `Support the App`
+  String get supportSectionTitle {
+    return Intl.message(
+      'Support the App',
+      name: 'supportSectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rate Sajilha`
+  String get rateAppTitle {
+    return Intl.message(
+      'Rate Sajilha',
+      name: 'rateAppTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your rating helps us grow and improve Sajilha`
+  String get rateAppSubtitle {
+    return Intl.message(
+      'Your rating helps us grow and improve Sajilha',
+      name: 'rateAppSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Support App Development`
+  String get supportDevTitle {
+    return Intl.message(
+      'Support App Development',
+      name: 'supportDevTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Optional contribution to support ongoing app updates`
+  String get supportDevSubtitle {
+    return Intl.message(
+      'Optional contribution to support ongoing app updates',
+      name: 'supportDevSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Has Sajilha saved you time?`
+  String get supportPromptTitle {
+    return Intl.message(
+      'Has Sajilha saved you time?',
+      name: 'supportPromptTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Has Sajilha saved you time? Your small support helps us continuously improve the app`
+  String get supportPromptBody {
+    return Intl.message(
+      'Has Sajilha saved you time? Your small support helps us continuously improve the app',
+      name: 'supportPromptBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Support App Development`
+  String get supportPromptAction {
+    return Intl.message(
+      'Support App Development',
+      name: 'supportPromptAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Maybe later`
+  String get maybeLater {
+    return Intl.message(
+      'Maybe later',
+      name: 'maybeLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore previous purchases`
+  String get restorePurchases {
+    return Intl.message(
+      'Restore previous purchases',
+      name: 'restorePurchases',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thank you for supporting Sajilha!`
+  String get supportThankYou {
+    return Intl.message(
+      'Thank you for supporting Sajilha!',
+      name: 'supportThankYou',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

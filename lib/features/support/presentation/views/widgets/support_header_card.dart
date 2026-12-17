@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:debt_managment_app/core/theme/app_colors.dart';
+import 'package:debt_managment_app/generated/l10n.dart';
 
 /// Header card explaining that support tiers are completely optional.
 class SupportHeaderCard extends StatelessWidget {
@@ -43,7 +44,7 @@ class SupportHeaderCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'ادعم التطبيق',
+                  S.maybeOf(context)?.supportDevTitle ?? 'ادعم التطبيق',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.w900,
@@ -51,7 +52,8 @@ class SupportHeaderCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'الدعم اختياري بالكامل ولا يفتح ميزات مدفوعة.',
+                  S.maybeOf(context)?.supportDevSubtitle ??
+                      'الدعم اختياري بالكامل ولا يفتح ميزات مدفوعة.',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Colors.white.withOpacity(.9),
                     height: 1.45,

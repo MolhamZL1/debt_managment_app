@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/theme/app_colors.dart';
+import '../../../../../generated/l10n.dart';
+import '../../../../reports/presentation/views/widgets/export_report_bottom_sheet.dart';
 import '../../../domain/entities/backup_status.dart';
 import '../../cubits/backup/backup_cubit.dart';
 import 'backup_restore_confirm_dialog.dart';
@@ -57,6 +59,14 @@ class SettingsBackupSection extends StatelessWidget {
                   accentColor: AppColors.error,
                   onTap: isBusy ? null : () => _confirmAndRestore(context),
                   trailingWidget: _trailing(isRestoring),
+                ),
+                const SettingsDivider(),
+                SettingsTile(
+                  title: S.of(context).shopSummaryReport,
+                  subtitle: S.of(context).shopSummarySubtitle,
+                  leadingIcon: Icons.assessment_outlined,
+                  accentColor: AppColors.accentGold,
+                  onTap: isBusy ? null : () => showExportReportBottomSheet(context),
                 ),
               ],
             ),

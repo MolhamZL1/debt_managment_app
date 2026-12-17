@@ -9,6 +9,7 @@ import '../../../../core/widgets/CustomErrorMessage.dart';
 import '../../../../core/widgets/CustomLoading.dart';
 import '../../../../generated/l10n.dart';
 import 'widgets/Debt_Item_Card.dart';
+import 'widgets/client_list_footer.dart';
 
 class DebtsClientView extends StatefulWidget {
   const DebtsClientView({super.key, required this.clientId});
@@ -24,14 +25,10 @@ class _DebtsClientViewState extends State<DebtsClientView>
   bool get wantKeepAlive => true;
 
   bool _onScroll(ScrollNotification notification, BuildContext context) {
-    final reachedThreshold =
-        notification.metrics.pixels >=
-        notification.metrics.maxScrollExtent - 200;
-
-    if (reachedThreshold) {
+    if (notification.metrics.pixels >=
+        notification.metrics.maxScrollExtent - 200) {
       context.read<FetchDebtsClientCubit>().fetchMoreDebtsClient();
     }
-
     return false;
   }
 
@@ -41,14 +38,13 @@ class _DebtsClientViewState extends State<DebtsClientView>
     final l10n = S.of(context);
     return BlocProvider(
       create:
-          (context) =>
+          (_) =>
               FetchDebtsClientCubit(getIt.get<DebtClientRepo>())
                 ..fetchDebtsClient(widget.clientId),
       child: BlocBuilder<FetchDebtsClientCubit, FetchDebtsClientState>(
         builder: (context, state) {
-          if (state is FetchDebtsClientLoading) {
-            return CustomLoading();
-          } else if (state is FetchDebtsClientError) {
+          if (state is FetchDebtsClientLoading) return CustomLoading();
+          if (state is FetchDebtsClientError) {
             return CustomErrorMessage(
               message: state.errMessage,
               onReload:
@@ -56,57 +52,41 @@ class _DebtsClientViewState extends State<DebtsClientView>
                     widget.clientId,
                   ),
             );
-          } else if (state is FetchDebtsClientDataState) {
-            if (state.debts.isEmpty) {
-              return CustomEmptyDataMessage(message: l10n.noRegisteredDebts);
-            }
-
-            final showFooter =
-                state is FetchDebtsClientLoadingMore ||
-                state is FetchDebtsClientLoadMoreError;
-
-            return NotificationListener<ScrollNotification>(
-              onNotification:
-                  (notification) => _onScroll(notification, context),
-              child: ListView.builder(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                itemCount: state.debts.length + (showFooter ? 1 : 0),
-                itemBuilder: (context, index) {
-                  if (index < state.debts.length) {
-                    final debt = state.debts[index];
-                    return DebtItemCard(
-                      debtEntity: debt,
-                      onDelete: () {},
-                      onEdit: () {},
-                    );
-                  }
-
-                  if (state is FetchDebtsClientLoadingMore) {
-                    return const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12),
-                      child: Center(child: CircularProgressIndicator()),
-                    );
-                  }
-
-                  if (state is FetchDebtsClientLoadMoreError) {
-                    return Center(
-                      child: TextButton(
-                        onPressed:
-                            () =>
-                                context
-                                    .read<FetchDebtsClientCubit>()
-                                    .fetchMoreDebtsClient(),
-                        child: Text(l10n.retry),
-                      ),
-                    );
-                  }
-
-                  return const SizedBox.shrink();
-                },
-              ),
-            );
           }
-          return const SizedBox();
+          if (state is! FetchDebtsClientDataState) return const SizedBox();
+          if (state.debts.isEmpty) {
+            return CustomEmptyDataMessage(message: l10n.noRegisteredDebts);
+          }
+
+          final showFooter =
+              state is FetchDebtsClientLoadingMore ||
+              state is FetchDebtsClientLoadMoreError;
+
+          return NotificationListener<ScrollNotification>(
+            onNotification: (n) => _onScroll(n, context),
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              itemCount: state.debts.length + (showFooter ? 1 : 0),
+              itemBuilder: (context, index) {
+                if (index < state.debts.length) {
+                  return DebtItemCard(
+                    debtEntity: state.debts[index],
+                    onDelete: () {},
+                    onEdit: () {},
+                  );
+                }
+                return ClientListFooter(
+                  isLoadingMore: state is FetchDebtsClientLoadingMore,
+                  isLoadMoreError: state is FetchDebtsClientLoadMoreError,
+                  onRetry:
+                      () =>
+                          context
+                              .read<FetchDebtsClientCubit>()
+                              .fetchMoreDebtsClient(),
+                );
+              },
+            ),
+          );
         },
       ),
     );

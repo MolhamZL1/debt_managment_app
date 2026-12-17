@@ -1,5 +1,7 @@
 import 'package:debt_managment_app/core/routing/routing.dart';
+import 'package:debt_managment_app/core/services/ads/ads_service.dart';
 import 'package:debt_managment_app/core/services/di/get_it_service.dart';
+import 'package:debt_managment_app/core/services/engagement/engagement_tracker.dart';
 import 'package:debt_managment_app/core/services/notification/local_notification_service.dart';
 import 'package:debt_managment_app/core/theme/App_themes.dart';
 import 'package:debt_managment_app/features/settings/presentation/cubits/currency/currency_cubit.dart';
@@ -12,13 +14,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:form_builder_validators/localization/l10n.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await setupSingltonGetIt();
-  await MobileAds.instance.initialize();
+  await getIt.get<EngagementTracker>().ensureInitialized();
+  await getIt.get<AdsService>().init();
   try {
     await NotificationService.instance.init();
   } catch (_) {

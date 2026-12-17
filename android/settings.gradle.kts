@@ -23,3 +23,24 @@ plugins {
 }
 
 include(":app")
+
+gradle.beforeProject {
+    if (path != ":") {
+        buildscript.configurations.configureEach {
+            resolutionStrategy.eachDependency {
+                if (requested.group == "com.android.tools.build" && requested.name == "gradle") {
+                    useVersion("8.12.1")
+                } else if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-gradle-plugin") {
+                    useVersion("2.3.0")
+                }
+            }
+        }
+        configurations.configureEach {
+            resolutionStrategy.eachDependency {
+                if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-stdlib") {
+                    useVersion("2.3.0")
+                }
+            }
+        }
+    }
+}

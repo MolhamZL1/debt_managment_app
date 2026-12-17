@@ -66,6 +66,8 @@ class SupportPurchaseService {
     );
   }
 
+  Future<void> restorePurchases() => _client.restorePurchases();
+
   Future<void> completePurchase(PurchaseDetails purchase) async {
     if (!purchase.pendingCompletePurchase) return;
     await _client.completePurchase(purchase);

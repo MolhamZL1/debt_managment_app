@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/services/di/get_it_service.dart';
-
 import '../../../../core/widgets/CustomEmptyDataMessageCustomEmptyDataMessage.dart';
 import '../../../../core/widgets/CustomErrorMessage.dart';
 import '../../../../core/widgets/CustomLoading.dart';
 import '../../../../generated/l10n.dart';
+import 'widgets/client_list_footer.dart';
 
 class PaidClientsView extends StatefulWidget {
   const PaidClientsView({super.key, required this.clientId});
@@ -25,14 +25,10 @@ class _PaidClientsViewState extends State<PaidClientsView>
   bool get wantKeepAlive => true;
 
   bool _onScroll(ScrollNotification notification, BuildContext context) {
-    final reachedThreshold =
-        notification.metrics.pixels >=
-        notification.metrics.maxScrollExtent - 200;
-
-    if (reachedThreshold) {
+    if (notification.metrics.pixels >=
+        notification.metrics.maxScrollExtent - 200) {
       context.read<FetchPaymentsClientsCubit>().fetchMorePaymentsOfClient();
     }
-
     return false;
   }
 
@@ -42,14 +38,13 @@ class _PaidClientsViewState extends State<PaidClientsView>
     final l10n = S.of(context);
     return BlocProvider(
       create:
-          (context) =>
+          (_) =>
               FetchPaymentsClientsCubit(getIt.get<PaymentClientRepo>())
                 ..fetchPaymentsOfClient(widget.clientId),
       child: BlocBuilder<FetchPaymentsClientsCubit, FetchPaymentsClientsState>(
         builder: (context, state) {
-          if (state is FetchPaymentsClientsLoading) {
-            return CustomLoading();
-          } else if (state is FetchPaymentsClientsError) {
+          if (state is FetchPaymentsClientsLoading) return CustomLoading();
+          if (state is FetchPaymentsClientsError) {
             return CustomErrorMessage(
               message: state.errMessage,
               onReload:
@@ -57,53 +52,37 @@ class _PaidClientsViewState extends State<PaidClientsView>
                       .read<FetchPaymentsClientsCubit>()
                       .fetchPaymentsOfClient(widget.clientId),
             );
-          } else if (state is FetchPaymentsClientsDataState) {
-            if (state.payments.isEmpty) {
-              return CustomEmptyDataMessage(message: l10n.noRegisteredPayments);
-            }
-
-            final showFooter =
-                state is FetchPaymentsClientsLoadingMore ||
-                state is FetchPaymentsClientsLoadMoreError;
-
-            return NotificationListener<ScrollNotification>(
-              onNotification:
-                  (notification) => _onScroll(notification, context),
-              child: ListView.builder(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                itemCount: state.payments.length + (showFooter ? 1 : 0),
-                itemBuilder: (context, index) {
-                  if (index < state.payments.length) {
-                    final payment = state.payments[index];
-                    return PaymentItemCard(paymentEntity: payment);
-                  }
-
-                  if (state is FetchPaymentsClientsLoadingMore) {
-                    return const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12),
-                      child: Center(child: CircularProgressIndicator()),
-                    );
-                  }
-
-                  if (state is FetchPaymentsClientsLoadMoreError) {
-                    return Center(
-                      child: TextButton(
-                        onPressed:
-                            () =>
-                                context
-                                    .read<FetchPaymentsClientsCubit>()
-                                    .fetchMorePaymentsOfClient(),
-                        child: Text(l10n.retry),
-                      ),
-                    );
-                  }
-
-                  return const SizedBox.shrink();
-                },
-              ),
-            );
           }
-          return const SizedBox();
+          if (state is! FetchPaymentsClientsDataState) return const SizedBox();
+          if (state.payments.isEmpty) {
+            return CustomEmptyDataMessage(message: l10n.noRegisteredPayments);
+          }
+
+          final showFooter =
+              state is FetchPaymentsClientsLoadingMore ||
+              state is FetchPaymentsClientsLoadMoreError;
+
+          return NotificationListener<ScrollNotification>(
+            onNotification: (n) => _onScroll(n, context),
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              itemCount: state.payments.length + (showFooter ? 1 : 0),
+              itemBuilder: (context, index) {
+                if (index < state.payments.length) {
+                  return PaymentItemCard(paymentEntity: state.payments[index]);
+                }
+                return ClientListFooter(
+                  isLoadingMore: state is FetchPaymentsClientsLoadingMore,
+                  isLoadMoreError: state is FetchPaymentsClientsLoadMoreError,
+                  onRetry:
+                      () =>
+                          context
+                              .read<FetchPaymentsClientsCubit>()
+                              .fetchMorePaymentsOfClient(),
+                );
+              },
+            ),
+          );
         },
       ),
     );

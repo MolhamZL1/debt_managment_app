@@ -20,6 +20,13 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(from, to) => "From ${from} to ${to}";
+
+  static String m1(current, total) => "Page ${current} of ${total}";
+
+  static String m2(name, debts, payments, balance) =>
+      "Hello ${name},\nHere is your account summary from Sajilha:\n• Total debts: ${debts}\n• Total payments: ${payments}\n• Net balance: ${balance}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "Sign_in": MessageLookupByLibrary.simpleMessage("Sign In"),
@@ -44,8 +51,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "addPaymentSubtitle": MessageLookupByLibrary.simpleMessage(
             "Register a new payment for a client"),
         "address": MessageLookupByLibrary.simpleMessage("Address"),
+        "addressColumn": MessageLookupByLibrary.simpleMessage("Address"),
         "all": MessageLookupByLibrary.simpleMessage("All"),
         "amount": MessageLookupByLibrary.simpleMessage("Amount"),
+        "amountColumn": MessageLookupByLibrary.simpleMessage("Amount"),
         "appName": MessageLookupByLibrary.simpleMessage("Sajilha"),
         "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
         "backupRemindersSection":
@@ -55,6 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "backupResponsibilityBody": MessageLookupByLibrary.simpleMessage(
             "Deleting the app or its data from system settings may delete local records."),
         "balance": MessageLookupByLibrary.simpleMessage("Balance"),
+        "balanceColumn": MessageLookupByLibrary.simpleMessage("Balance"),
         "brandMission": MessageLookupByLibrary.simpleMessage(
             "We help individuals and small businesses record debts and payments quickly, and track balances clearly without complexity."),
         "brandTagline": MessageLookupByLibrary.simpleMessage(
@@ -74,11 +84,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "clear": MessageLookupByLibrary.simpleMessage("Clear"),
         "clearField": MessageLookupByLibrary.simpleMessage("Clear"),
         "client": MessageLookupByLibrary.simpleMessage("Client"),
+        "clientAccountStatement":
+            MessageLookupByLibrary.simpleMessage("Customer account statement"),
         "clientAddedSuccessfully":
             MessageLookupByLibrary.simpleMessage("Client added successfully"),
         "clientDeletedSuccessfully":
             MessageLookupByLibrary.simpleMessage("Client deleted successfully"),
         "clientName": MessageLookupByLibrary.simpleMessage("Client name"),
+        "clientNameColumn": MessageLookupByLibrary.simpleMessage("Client name"),
         "clientSearchError": MessageLookupByLibrary.simpleMessage(
             "An error occurred while searching"),
         "clientUnit": MessageLookupByLibrary.simpleMessage("client"),
@@ -89,9 +102,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "contactUs": MessageLookupByLibrary.simpleMessage("Contact us"),
         "contactUsWhatsapp":
             MessageLookupByLibrary.simpleMessage("Contact us on WhatsApp"),
+        "creditBalance": MessageLookupByLibrary.simpleMessage("Credit"),
+        "currencyColumn": MessageLookupByLibrary.simpleMessage("Currency"),
         "currencySyp": MessageLookupByLibrary.simpleMessage("SYP"),
         "darkModeEnabled":
             MessageLookupByLibrary.simpleMessage("Dark mode enabled"),
+        "dateColumn": MessageLookupByLibrary.simpleMessage("Date"),
+        "dateRange": MessageLookupByLibrary.simpleMessage("Date range"),
         "debt": MessageLookupByLibrary.simpleMessage("Debt"),
         "debtSavedSuccessfully":
             MessageLookupByLibrary.simpleMessage("Debt saved successfully"),
@@ -106,6 +123,15 @@ class MessageLookup extends MessageLookupByLibrary {
             "Start by adding your first client or debt using the (+) button below."),
         "emptyHomeTitle":
             MessageLookupByLibrary.simpleMessage("Welcome to Sajilha"),
+        "exportReport": MessageLookupByLibrary.simpleMessage("Export report"),
+        "exportStatement":
+            MessageLookupByLibrary.simpleMessage("Export statement"),
+        "formatExcel": MessageLookupByLibrary.simpleMessage("Excel (.xlsx)"),
+        "formatPdf": MessageLookupByLibrary.simpleMessage("PDF"),
+        "fromToDates": m0,
+        "generatedAt": MessageLookupByLibrary.simpleMessage("Generated at"),
+        "generatingReport":
+            MessageLookupByLibrary.simpleMessage("Generating report..."),
         "genericError":
             MessageLookupByLibrary.simpleMessage("An error occurred"),
         "help": MessageLookupByLibrary.simpleMessage("Help"),
@@ -142,12 +168,19 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Choose the app language"),
         "languageSystem": MessageLookupByLibrary.simpleMessage("System"),
         "lastActivity": MessageLookupByLibrary.simpleMessage("Last activity"),
+        "lastTransactionColumn":
+            MessageLookupByLibrary.simpleMessage("Last transaction"),
         "late": MessageLookupByLibrary.simpleMessage("Late"),
         "lightModeEnabled":
             MessageLookupByLibrary.simpleMessage("Light mode enabled"),
         "localStorage": MessageLookupByLibrary.simpleMessage("Local storage"),
         "localStorageBody": MessageLookupByLibrary.simpleMessage(
             "Data is saved in a local database on the device and the app does not need a server to show or edit it."),
+        "maybeLater": MessageLookupByLibrary.simpleMessage("Maybe later"),
+        "netBalanceLabel":
+            MessageLookupByLibrary.simpleMessage("Remaining net balance"),
+        "netReceivablesLabel":
+            MessageLookupByLibrary.simpleMessage("Net receivables"),
         "noActivityYet":
             MessageLookupByLibrary.simpleMessage("No activity yet"),
         "noClientTransactions": MessageLookupByLibrary.simpleMessage(
@@ -168,32 +201,59 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("No registered payments"),
         "noTransactions":
             MessageLookupByLibrary.simpleMessage("No transactions"),
+        "noTransactionsInRange": MessageLookupByLibrary.simpleMessage(
+            "No transactions in the selected period"),
         "nonIndebtedClients": MessageLookupByLibrary.simpleMessage("Clear"),
         "notIndebted": MessageLookupByLibrary.simpleMessage("Not indebted"),
         "note": MessageLookupByLibrary.simpleMessage("Note"),
+        "noteColumn":
+            MessageLookupByLibrary.simpleMessage("Description / Note"),
         "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
         "notificationsSubtitle": MessageLookupByLibrary.simpleMessage(
             "Overdue debt alerts and backup reminders"),
+        "openFile": MessageLookupByLibrary.simpleMessage("Open file"),
         "optional": MessageLookupByLibrary.simpleMessage("(optional)"),
         "optionalNote": MessageLookupByLibrary.simpleMessage("Note (optional)"),
         "ourMission": MessageLookupByLibrary.simpleMessage("Our mission"),
         "overdueDebtsSection":
             MessageLookupByLibrary.simpleMessage("Overdue debts"),
+        "pageOfPages": m1,
         "pay": MessageLookupByLibrary.simpleMessage("Pay"),
         "paymentAddedSuccessfully":
             MessageLookupByLibrary.simpleMessage("Payment added successfully"),
         "payments": MessageLookupByLibrary.simpleMessage("Payments"),
+        "periodLabel": MessageLookupByLibrary.simpleMessage("Period"),
+        "phoneColumn": MessageLookupByLibrary.simpleMessage("Phone"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Mobile number"),
         "privacyIntro": MessageLookupByLibrary.simpleMessage(
             "Sajilha currently works locally, so client, debt, and payment data stays on your device."),
         "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy policy"),
         "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
             "How the app keeps your data local"),
+        "rangeAllTime": MessageLookupByLibrary.simpleMessage("All time"),
+        "rangeCustom": MessageLookupByLibrary.simpleMessage("Custom range"),
+        "rangeLast30Days": MessageLookupByLibrary.simpleMessage("Last 30 days"),
+        "rangeThisMonth": MessageLookupByLibrary.simpleMessage("This month"),
+        "rateAppSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Your rating helps us grow and improve Sajilha"),
+        "rateAppTitle": MessageLookupByLibrary.simpleMessage("Rate Sajilha"),
         "recentDebts": MessageLookupByLibrary.simpleMessage("Recent debts"),
         "recentPayments":
             MessageLookupByLibrary.simpleMessage("Recent payments"),
+        "reportFailed": MessageLookupByLibrary.simpleMessage(
+            "Failed to generate or share report"),
+        "reportFormat": MessageLookupByLibrary.simpleMessage("Report format"),
+        "reportSaveCanceled":
+            MessageLookupByLibrary.simpleMessage("Report save canceled"),
+        "reportSavedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("Report saved successfully"),
+        "restorePurchases":
+            MessageLookupByLibrary.simpleMessage("Restore previous purchases"),
         "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+        "runningBalanceColumn":
+            MessageLookupByLibrary.simpleMessage("Running balance"),
         "save": MessageLookupByLibrary.simpleMessage("Save"),
+        "saveFile": MessageLookupByLibrary.simpleMessage("Save file"),
         "searchByName":
             MessageLookupByLibrary.simpleMessage("Search by name …"),
         "searchClientNameHint":
@@ -202,12 +262,41 @@ class MessageLookup extends MessageLookupByLibrary {
             "Search by name or phone number..."),
         "searchGenericError": MessageLookupByLibrary.simpleMessage(
             "Something went wrong, please try again"),
+        "sendSummaryWhatsapp":
+            MessageLookupByLibrary.simpleMessage("Send summary via WhatsApp"),
         "settings": MessageLookupByLibrary.simpleMessage("Settings"),
         "settingsAppSection": MessageLookupByLibrary.simpleMessage("App"),
         "settingsHelpSection":
             MessageLookupByLibrary.simpleMessage("Help and information"),
+        "settled": MessageLookupByLibrary.simpleMessage("Settled"),
+        "settledClientsLabel":
+            MessageLookupByLibrary.simpleMessage("Settled clients"),
+        "shareFile": MessageLookupByLibrary.simpleMessage("Share file"),
+        "shopSummaryReport":
+            MessageLookupByLibrary.simpleMessage("All customers debt summary"),
+        "shopSummarySubtitle": MessageLookupByLibrary.simpleMessage(
+            "Export all customers & balances summary (PDF / Excel)"),
         "startSearchTyping":
             MessageLookupByLibrary.simpleMessage("Type to start searching…"),
+        "statementFilePrefix":
+            MessageLookupByLibrary.simpleMessage("statement"),
+        "statusColumn": MessageLookupByLibrary.simpleMessage("Status"),
+        "summaryFilePrefix":
+            MessageLookupByLibrary.simpleMessage("debts_summary"),
+        "supportDevSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Optional contribution to support ongoing app updates"),
+        "supportDevTitle":
+            MessageLookupByLibrary.simpleMessage("Support App Development"),
+        "supportPromptAction":
+            MessageLookupByLibrary.simpleMessage("Support App Development"),
+        "supportPromptBody": MessageLookupByLibrary.simpleMessage(
+            "Has Sajilha saved you time? Your small support helps us continuously improve the app"),
+        "supportPromptTitle":
+            MessageLookupByLibrary.simpleMessage("Has Sajilha saved you time?"),
+        "supportSectionTitle":
+            MessageLookupByLibrary.simpleMessage("Support the App"),
+        "supportThankYou": MessageLookupByLibrary.simpleMessage(
+            "Thank you for supporting Sajilha!"),
         "technicalSupport":
             MessageLookupByLibrary.simpleMessage("Technical support"),
         "technicalSupportDescription": MessageLookupByLibrary.simpleMessage(
@@ -231,7 +320,11 @@ class MessageLookup extends MessageLookupByLibrary {
             "The app is for recording and tracking debts and payments for organization only and is not a substitute for legal or accounting advice."),
         "total": MessageLookupByLibrary.simpleMessage("Total"),
         "totalDebts": MessageLookupByLibrary.simpleMessage("Total debts"),
+        "totalDebtsLabel": MessageLookupByLibrary.simpleMessage("Total debts"),
+        "totalPaymentsLabel":
+            MessageLookupByLibrary.simpleMessage("Total payments"),
         "transactions": MessageLookupByLibrary.simpleMessage("Transactions"),
+        "typeColumn": MessageLookupByLibrary.simpleMessage("Type"),
         "unknown": MessageLookupByLibrary.simpleMessage("Unknown"),
         "updateClientFailed":
             MessageLookupByLibrary.simpleMessage("Failed to update client"),
@@ -240,6 +333,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "versionShort": MessageLookupByLibrary.simpleMessage("Version"),
         "whatMakesAppDifferent": MessageLookupByLibrary.simpleMessage(
             "What makes the app different"),
-        "whatsapp": MessageLookupByLibrary.simpleMessage("WhatsApp")
+        "whatsapp": MessageLookupByLibrary.simpleMessage("WhatsApp"),
+        "whatsappAttachHint": MessageLookupByLibrary.simpleMessage(
+            "To attach the PDF or Excel file directly, use Share file above."),
+        "whatsappStatementSummary": m2
       };
 }

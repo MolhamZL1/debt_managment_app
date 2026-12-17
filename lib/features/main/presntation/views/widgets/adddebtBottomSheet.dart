@@ -9,6 +9,8 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
 import '../../../../../core/services/di/get_it_service.dart';
+import '../../../../../core/services/engagement/engagement_milestone.dart';
+import '../../../../../core/services/engagement/engagement_prompt_coordinator.dart';
 import '../../../../../core/cubits/add debt/add_debt_cubit.dart';
 import '../../../../../core/utils/custom_snack_bar.dart';
 import '../../../../settings/presentation/views/widgets/text_header_settings.dart';
@@ -35,6 +37,12 @@ Future<dynamic> adddebtBottomSheet(BuildContext context) {
             if (state is AddDebtSuccess) {
               Navigator.pop(ctx, true);
               customshowSnackBar(context, massege: l10n.debtSavedSuccessfully);
+              if (context.mounted) {
+                getIt.get<EngagementPromptCoordinator>().onMilestoneCompleted(
+                  context,
+                  EngagementMilestone.debtAdded,
+                );
+              }
             }
             if (state is AddDebtError) {
               Navigator.pop(ctx);

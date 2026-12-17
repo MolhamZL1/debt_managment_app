@@ -1,17 +1,41 @@
 import 'package:in_app_review/in_app_review.dart';
 
-class RatingService {
-  static final InAppReview _inAppReview = InAppReview.instance;
+import '../engagement/engagement_tracker.dart';
 
-  // 1. نافذة التقييم السريعة داخل التطبيق (تظهر تلقائياً بعد حدث إيجابي)
-  static Future<void> showAutoReviewPrompt() async {
-    if (await _inAppReview.isAvailable()) {
-      await _inAppReview.requestReview();
+/// Handles in-app review prompts and Play Store review redirects safely.
+class RatingService {
+  RatingService({InAppReview? inAppReview})
+    : _inAppReview = inAppReview ?? InAppReview.instance;
+
+  final InAppReview _inAppReview;
+
+  /// Requests Google Play in-app review silently after a positive milestone.
+  Future<bool> requestAutoReview() async {
+    try {
+      if (await _inAppReview.isAvailable()) {
+        await _inAppReview.requestReview();
+        return true;
+      }
+    } catch (_) {
+      // Never interrupt the user flow if store review APIs fail.
     }
+    return false;
   }
 
-  // 2. فتح صفحة التطبيق في Google Play مباشرة (مخصص لزر "قيّم التطبيق" في الإعدادات)
-  static Future<void> openStorePage() async {
-    await _inAppReview.openStoreListing();
+  /// Opens in-app review from Settings, falling back to the store listing.
+  Future<void> rateFromSettings(EngagementTracker tracker) async {
+    try {
+      if (await _inAppReview.isAvailable()) {
+        await _inAppReview.requestReview();
+      } else {
+        await _inAppReview.openStoreListing();
+      }
+      await tracker.markRated();
+    } catch (_) {
+      try {
+        await _inAppReview.openStoreListing();
+        await tracker.markRated();
+      } catch (_) {}
+    }
   }
 }
