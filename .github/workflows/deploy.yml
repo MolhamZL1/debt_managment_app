@@ -53,5 +53,6 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_CONFIG_JSON }}
           packageName: com.molhamsheikh.sajilha # استبدله بـ Application ID الخاص بتطبيقك
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          whatsNewDirectory: distribution/whatsnew
           track: production
           status: completed
