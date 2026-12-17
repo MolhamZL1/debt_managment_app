@@ -16,7 +16,17 @@ class ClientEntity {
     required this.address,
     required this.amount,
   });
+
   bool isDebt() => amount > 0;
+
+  bool isOverdueDebt({int minDaysOverdue = 14}) {
+    if (!isDebt()) return false;
+    final parsed =
+        lastTransaction != null ? DateTime.tryParse(lastTransaction!) : null;
+    if (parsed == null) return true;
+    return DateTime.now().difference(parsed).inDays >= minDaysOverdue;
+  }
+
   getFormattedAmount() {
     final formattedAmount = NumberFormat.compact(
       locale: 'ar',

@@ -173,8 +173,12 @@
   },
   "totalDebtsLabel": "إجمالي الديون",
   "totalPaymentsLabel": "إجمالي الدفعات",
-  "netBalanceLabel": "الرصيد الصافي المتبقي",
-  "netReceivablesLabel": "صافي المستحقات",
+  "netBalanceLabel": "المتبقي عليه (دين)",
+  "netReceivablesLabel": "إجمالي الديون المتبقية",
+  "periodDebtsLabel": "ديون الفترة",
+  "periodPaymentsLabel": "دفعات الفترة",
+  "netPeriodMovementLabel": "صافي حركة الفترة",
+  "currentDebtColumn": "الرصيد المتبقي (دين)",
   "settledClientsLabel": "العملاء المسددون",
   "dateColumn": "التاريخ",
   "typeColumn": "النوع",
@@ -217,6 +221,16 @@
   "supportPromptBody": "سجّلها وفّر عليك وقتك؟ دعمك البسيط يساعدنا نطوّر التطبيق باستمرار",
   "supportPromptAction": "ادعم تطوير التطبيق",
   "maybeLater": "لاحقاً",
-  "restorePurchases": "استعادة المشتريات السابقة",
-  "supportThankYou": "شكراً لدعمك المستمر لتطبيق سجّلها!"
+  "supportThankYou": "شكراً لدعمك المستمر لتطبيق سجّلها!",
+  "sendPaymentReminder": "إرسال تذكير بالدفع",
+  "clientAlreadySettled": "قام هذا العميل بتسديد كامل رصيده.",
+  "paymentReminderFailed": "تعذر إرسال التذكير في الوقت الحالي.",
+  "paymentReminderMessage": "مرحباً {name}،\nنود تذكيرك بلطف أن الرصيد المتبقي (دين) في حسابك لدى {appName} هو {amount}.\nشاكرين تفهمك وتعاونك.",
+  "@paymentReminderMessage": {
+    "placeholders": {
+      "name": {},
+      "appName": {},
+      "amount": {}
+    }
+  }
 }

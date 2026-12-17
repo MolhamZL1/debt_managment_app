@@ -47,6 +47,8 @@ class PdfShopSummaryGenerator {
                 reportTitle: l10n.shopSummaryReport,
                 generatedLabel:
                     '${l10n.generatedAt}: ${ReportFormattingHelpers.formatDateTime(summary.generatedAt)}',
+                periodLabel:
+                    '${l10n.periodLabel}: ${ReportFormattingHelpers.periodLabel(summary.dateRange, l10n)}',
               ),
               pw.SizedBox(height: 12),
               PdfShopSummarySections.financialRow(
@@ -55,7 +57,11 @@ class PdfShopSummaryGenerator {
                 l10n,
               ),
               pw.SizedBox(height: 8),
-              PdfShopSummarySections.clientCountsRow(summary, l10n),
+              PdfShopSummarySections.clientCountsRow(
+                summary,
+                exportContext.currency,
+                l10n,
+              ),
               pw.SizedBox(height: 16),
               if (summary.clients.isEmpty)
                 PdfShopSummarySections.emptyClientsNotice(l10n)

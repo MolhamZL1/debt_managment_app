@@ -55,21 +55,24 @@ class CustomValidator {
   }
 
   static String? phoneValidator(String? value) {
-    return FormBuilderValidators.compose([
-      FormBuilderValidators.required(),
-      FormBuilderValidators.numeric(),
-      FormBuilderValidators.minLength(9),
-    ])(value);
+    final requiredError = FormBuilderValidators.required()(value);
+    if (requiredError != null) return requiredError;
+    return _validatePhoneFormat(value!.trim());
   }
 
   /// Validates a phone number only when non-empty, allowing optional clearing.
   static String? optionalPhoneValidator(String? value) {
     final trimmed = value?.trim() ?? '';
     if (trimmed.isEmpty) return null;
-    return FormBuilderValidators.compose([
-      FormBuilderValidators.numeric(),
-      FormBuilderValidators.minLength(9),
-    ])(trimmed);
+    return _validatePhoneFormat(trimmed);
+  }
+
+  static String? _validatePhoneFormat(String value) {
+    final normalized = value.replaceAll(RegExp(r'[\s\-()]'), '');
+    if (!RegExp(r'^\+?[0-9]{9,15}$').hasMatch(normalized)) {
+      return 'الرجاء إدخال رقم هاتف صالح';
+    }
+    return null;
   }
 
   static String? amountValidator(String? value) {

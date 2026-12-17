@@ -39,7 +39,7 @@ class LocalReportQueries {
     );
   }
 
-  /// Returns every client with total debts, total payments, balance, and last activity.
+  /// Returns every client with lifetime debts, payments, remaining balance, and last activity.
   Future<List<Map<String, dynamic>>> getAllClientsSummary() async {
     final db = await _database();
     return db.rawQuery('''
@@ -66,6 +66,18 @@ class LocalReportQueries {
       ) p ON p.client_id = c.id
       GROUP BY c.id
       ORDER BY balance DESC, c.name ASC
+    ''');
+  }
+
+  /// Returns all debt and payment amounts across all clients for period aggregation.
+  Future<List<Map<String, dynamic>>> getAllTransactions() async {
+    final db = await _database();
+    return db.rawQuery('''
+      SELECT client_id, amount, debt_date AS date, 'debt' AS type
+      FROM debts
+      UNION ALL
+      SELECT client_id, amount, payment_date AS date, 'payment' AS type
+      FROM payments
     ''');
   }
 }

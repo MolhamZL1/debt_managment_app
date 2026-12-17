@@ -105,19 +105,12 @@ Future<bool?> addclientBottomSheet(BuildContext parentContext) {
                           TextHeaderSettings(l10n.phoneNumber),
                           FormBuilderTextField(
                             name: 'phone',
-                            keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true,
-                              signed: false,
-                            ),
+                            keyboardType: TextInputType.phone,
                             decoration: InputDecoration(
                               hintText: l10n.optional,
                               prefixIcon: const Icon(Icons.phone_outlined),
                             ),
-                            validator: (v) {
-                              return v == null
-                                  ? null
-                                  : CustomValidator.phoneValidator(v);
-                            },
+                            validator: CustomValidator.optionalPhoneValidator,
                           ),
 
                           const SizedBox(height: 12),

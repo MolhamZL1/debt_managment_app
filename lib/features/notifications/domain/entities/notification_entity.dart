@@ -11,6 +11,7 @@ class NotificationEntity {
     this.clientId,
     this.clientName,
     this.daysSince,
+    this.remainingBalance,
   });
 
   final int id;
@@ -21,4 +22,5 @@ class NotificationEntity {
   final int? clientId;
   final String? clientName;
   final int? daysSince;
+  final double? remainingBalance;
 }

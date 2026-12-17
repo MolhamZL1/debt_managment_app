@@ -5,9 +5,12 @@ import '../device/rating_service.dart';
 import '../device/support_purchase_service.dart';
 import '../engagement/engagement_prompt_coordinator.dart';
 import '../engagement/engagement_tracker.dart';
+import '../local_database/core/local_database_provider.dart';
+import '../local_database/queries/local_client_balance_queries.dart';
 import '../notification/local_notification_service.dart';
+import '../reminders/payment_reminder_service.dart';
 
-/// Registers device integrations, ads, engagement, and notification services.
+/// Registers device integrations, ads, engagement, reminders, and notifications.
 void registerServiceDependencies(GetIt getIt) {
   final backupReminderTask = BackupReminderTask(
     notificationService: NotificationService.instance,
@@ -34,4 +37,11 @@ void registerServiceDependencies(GetIt getIt) {
   );
   getIt.registerSingleton<AdsService>(AdsService(engagementTracker: tracker));
   getIt.registerSingleton<SupportPurchaseService>(SupportPurchaseService());
+  getIt.registerSingleton<PaymentReminderService>(
+    PaymentReminderService(
+      balanceQueries: LocalClientBalanceQueries(
+        () => getIt.get<LocalDatabaseProvider>().database,
+      ),
+    ),
+  );
 }

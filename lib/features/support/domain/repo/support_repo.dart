@@ -11,6 +11,4 @@ abstract class SupportRepo {
   Future<Either<Failure, List<SupportProductEntity>>> fetchProducts();
 
   Future<Either<Failure, void>> buyProduct(String productId);
-
-  Future<Either<Failure, void>> restorePurchases();
 }

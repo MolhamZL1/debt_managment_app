@@ -9,12 +9,14 @@ pw.Widget buildPdfSummaryTile({
   required String value,
   required PdfColor accent,
   bool highlighted = false,
+  PdfColor? highlightBg,
 }) {
   return pw.Expanded(
     child: pw.Container(
       padding: const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: pw.BoxDecoration(
-        color: highlighted ? PdfPalette.highlightBg : PdfColors.white,
+        color:
+            highlighted ? (highlightBg ?? PdfPalette.highlightBg) : PdfColors.white,
         borderRadius: pw.BorderRadius.circular(8),
         border: pw.Border.all(
           color: highlighted ? accent : PdfPalette.softBorder,

@@ -1,4 +1,4 @@
-/// Per-customer balance summary row for the shop-wide debt report.
+/// Per-customer balance and period activity row for the shop-wide debt report.
 class ShopClientSummaryEntity {
   const ShopClientSummaryEntity({
     required this.id,
@@ -15,8 +15,14 @@ class ShopClientSummaryEntity {
   final String name;
   final String? phoneNumber;
   final String? address;
+
+  /// Debts recorded for this customer within the selected period.
   final double totalDebts;
+
+  /// Payments received from this customer within the selected period.
   final double totalPayments;
+
+  /// Current overall remaining debt balance across all time (`> 0` means debt).
   final double balance;
   final String? lastTransactionDate;
 

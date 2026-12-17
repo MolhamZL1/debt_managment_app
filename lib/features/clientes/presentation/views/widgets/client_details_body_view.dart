@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/widgets/CustomErrorMessage.dart';
 import '../../../../../core/widgets/CustomLoading.dart';
-import '../../../domain/entities/client_entity.dart';
 import '../../cubits/fetch client/fetch_client_cubit.dart';
 import 'Client_Detelies_View_Body.dart';
 
@@ -13,12 +12,10 @@ class ClientDetailsBodyView extends StatelessWidget {
     super.key,
     required this.clientId,
     required this.isDeleting,
-    required this.onEdit,
   });
 
   final int clientId;
   final bool isDeleting;
-  final ValueChanged<ClientEntity> onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +36,7 @@ class ClientDetailsBodyView extends StatelessWidget {
                 );
               }
               if (state is FetchClientSuccess) {
-                return ClientDeteliesViewBody(
-                  clientEntity: state.clientEntity,
-                  onEdit: () => onEdit(state.clientEntity),
-                );
+                return ClientDeteliesViewBody(clientEntity: state.clientEntity);
               }
               return const SizedBox();
             },

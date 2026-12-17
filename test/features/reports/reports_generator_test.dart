@@ -100,18 +100,30 @@ void main() {
       dateRange: const ReportDateRange.allTime(),
     );
 
-    final summary = ShopSummaryModel.fromDatabaseRows([
-      {
-        'id': 2,
-        'name': 'Khaled / Store',
-        'phone': null,
-        'address': 'Damascus',
-        'total_debts': 1000,
-        'total_payments': 400,
-        'balance': 600,
-        'last_transaction_date': '2026-12-10 15:00:00',
-      },
-    ]);
+    final summary = ShopSummaryModel.fromDatabaseRows(
+      [
+        {
+          'id': 2,
+          'name': 'Khaled / Store',
+          'phone': null,
+          'address': 'Damascus',
+          'total_debts': 1000,
+          'total_payments': 400,
+          'balance': 600,
+          'last_transaction_date': '2026-12-10 15:00:00',
+        },
+      ],
+      transactionRows: [
+        {'client_id': 2, 'amount': 500, 'date': '2026-11-15 10:00:00', 'type': 'debt'},
+        {'client_id': 2, 'amount': 500, 'date': '2026-12-01 09:00:00', 'type': 'debt'},
+        {'client_id': 2, 'amount': 400, 'date': '2026-12-10 15:00:00', 'type': 'payment'},
+      ],
+      dateRange: ReportDateRange.custom(DateTime(2026, 12, 1), DateTime(2026, 12, 17)),
+    );
+    expect(summary.totalDebts, 500);
+    expect(summary.totalPayments, 400);
+    expect(summary.netPeriodMovement, 100);
+    expect(summary.netReceivables, 600);
 
     for (final lang in ['ar', 'en']) {
       final l10n = await S.load(Locale(lang));

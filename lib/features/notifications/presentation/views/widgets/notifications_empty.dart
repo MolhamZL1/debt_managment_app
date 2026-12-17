@@ -33,19 +33,18 @@ class NotificationsEmpty extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               l10n.noNotifications,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w800),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),
             Text(
               l10n.noNotificationsSubtitle,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: isDark ? Colors.white70 : AppColors.textGrey,
-                    height: 1.5,
-                  ),
+                color: isDark ? Colors.white70 : AppColors.textGrey,
+                height: 1.5,
+              ),
             ),
           ],
         ),

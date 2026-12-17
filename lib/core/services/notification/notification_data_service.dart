@@ -18,6 +18,7 @@ class NotificationDataService {
       SELECT
         c.id,
         c.name,
+        COALESCE(d.total_debts, 0) - COALESCE(p.total_payments, 0) AS remaining,
         CAST(
           julianday('now') - julianday(
             MAX(

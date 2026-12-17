@@ -75,15 +75,16 @@ class ExcelWorkbookHelper {
     String label,
     double value,
     ExcelColor color,
-    bool isRtl,
-  ) {
+    bool isRtl, {
+    ExcelColor? background,
+  }) {
     setText(sheet, col, row, label, style: ExcelStyles.summaryLabel(isRtl));
     setNumber(
       sheet,
       col + 1,
       row,
       value,
-      style: ExcelStyles.summaryNumber(color: color),
+      style: ExcelStyles.summaryNumber(color: color, background: background),
     );
   }
 

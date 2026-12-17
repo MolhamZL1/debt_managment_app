@@ -25,7 +25,9 @@ abstract class ReportsRepo {
     required ReportDateRange dateRange,
   });
 
-  Future<Either<Failure, ShopSummaryEntity>> getShopSummary();
+  Future<Either<Failure, ShopSummaryEntity>> getShopSummary({
+    ReportDateRange dateRange = const ReportDateRange.allTime(),
+  });
 
   Future<Either<Failure, String>> exportClientStatement({
     required ClientStatementEntity statement,

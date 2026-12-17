@@ -33,9 +33,12 @@ class ExcelStyles {
     verticalAlign: VerticalAlign.Center,
   );
 
-  static CellStyle summaryNumber({ExcelColor? color}) => CellStyle(
+  static CellStyle summaryNumber({
+    ExcelColor? color,
+    ExcelColor? background,
+  }) => CellStyle(
     fontColorHex: color ?? ExcelColors.darkText,
-    backgroundColorHex: ExcelColors.summaryBg,
+    backgroundColorHex: background ?? ExcelColors.summaryBg,
     bold: true,
     fontSize: 11,
     horizontalAlign: HorizontalAlign.Center,

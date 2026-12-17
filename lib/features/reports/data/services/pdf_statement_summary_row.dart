@@ -13,37 +13,30 @@ pw.Widget buildPdfStatementSummaryRow(
   AppCurrency currency,
   S l10n,
 ) {
-  final balanceColor =
-      statement.netBalance > 0 ? PdfPalette.debtRed : PdfPalette.emerald;
+  final hasDebt = statement.netBalance > 0;
+  final balanceColor = hasDebt ? PdfPalette.debtRed : PdfPalette.paymentGreen;
+  final highlightBg = hasDebt ? PdfPalette.debtHighlightBg : PdfPalette.highlightBg;
 
   return pw.Row(
     children: [
       buildPdfSummaryTile(
         label: l10n.totalDebtsLabel,
-        value: ReportFormattingHelpers.formatMoney(
-          statement.totalDebts,
-          currency,
-        ),
+        value: ReportFormattingHelpers.formatMoney(statement.totalDebts, currency),
         accent: PdfPalette.debtRed,
       ),
       pw.SizedBox(width: 8),
       buildPdfSummaryTile(
         label: l10n.totalPaymentsLabel,
-        value: ReportFormattingHelpers.formatMoney(
-          statement.totalPayments,
-          currency,
-        ),
+        value: ReportFormattingHelpers.formatMoney(statement.totalPayments, currency),
         accent: PdfPalette.paymentGreen,
       ),
       pw.SizedBox(width: 8),
       buildPdfSummaryTile(
         label: l10n.netBalanceLabel,
-        value: ReportFormattingHelpers.formatMoney(
-          statement.netBalance,
-          currency,
-        ),
+        value: ReportFormattingHelpers.formatMoney(statement.netBalance, currency),
         accent: balanceColor,
         highlighted: true,
+        highlightBg: highlightBg,
       ),
     ],
   );

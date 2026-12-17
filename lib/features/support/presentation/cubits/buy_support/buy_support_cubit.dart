@@ -30,16 +30,6 @@ class BuySupportCubit extends Cubit<BuySupportState> {
     );
   }
 
-  Future<void> restorePurchases() async {
-    if (state is BuySupportLoading || state is BuySupportPending) return;
-    emit(BuySupportLoading(productId: 'restore'));
-    final result = await _supportRepo.restorePurchases();
-    result.fold(
-      (failure) => emit(BuySupportError(message: failure.errMessage)),
-      (_) => emit(BuySupportInitial()),
-    );
-  }
-
   void _onPurchaseEvent(SupportPurchaseEvent event) {
     switch (event.type) {
       case SupportPurchaseEventType.pending:

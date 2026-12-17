@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/theme/app_colors.dart';
 import '../../../domain/entities/notification_entity.dart';
+import '../../../domain/entities/notification_type.dart';
+import 'notification_days_badge.dart';
+import 'notification_reminder_button.dart';
 import 'notification_type_style.dart';
 
 /// Card displaying a single [NotificationEntity] styled by its type.
@@ -9,6 +12,12 @@ class NotificationItemCard extends StatelessWidget {
   const NotificationItemCard({super.key, required this.notification});
 
   final NotificationEntity notification;
+
+  bool get _canRemind =>
+      notification.type == NotificationType.overdue &&
+      notification.clientId != null &&
+      (notification.remainingBalance == null ||
+          notification.remainingBalance! > 0);
 
   @override
   Widget build(BuildContext context) {
@@ -59,42 +68,30 @@ class NotificationItemCard extends StatelessWidget {
                     height: 1.5,
                   ),
                 ),
-                if (notification.daysSince != null) ...[
-                  const SizedBox(height: 6),
-                  _DaysSinceBadge(
-                    daysSince: notification.daysSince!,
-                    color: style.color,
+                if (notification.daysSince != null || _canRemind) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      if (notification.daysSince != null)
+                        NotificationDaysBadge(
+                          daysSince: notification.daysSince!,
+                          color: style.color,
+                        ),
+                      if (_canRemind)
+                        NotificationReminderButton(
+                          clientId: notification.clientId!,
+                          clientName: notification.clientName,
+                        ),
+                    ],
                   ),
                 ],
               ],
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _DaysSinceBadge extends StatelessWidget {
-  const _DaysSinceBadge({required this.daysSince, required this.color});
-
-  final int daysSince;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        '$daysSince يوم',
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
-        ),
       ),
     );
   }

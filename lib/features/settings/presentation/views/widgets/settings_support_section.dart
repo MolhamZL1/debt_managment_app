@@ -11,10 +11,30 @@ import 'settings_tile.dart';
 import 'text_header_settings.dart';
 
 /// Settings card offering Store rating and optional Google Play support tiers.
-class SettingsSupportSection extends StatelessWidget {
+class SettingsSupportSection extends StatefulWidget {
   const SettingsSupportSection({super.key});
 
+  @override
+  State<SettingsSupportSection> createState() => _SettingsSupportSectionState();
+}
+
+class _SettingsSupportSectionState extends State<SettingsSupportSection> {
   static const Color _royalGold = Color(0xFFD4AF37);
+  bool _isRatingLoading = false;
+
+  Future<void> _onRateTap() async {
+    if (_isRatingLoading) return;
+    setState(() => _isRatingLoading = true);
+    try {
+      await getIt.get<RatingService>().rateFromSettings(
+        getIt.get<EngagementTracker>(),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isRatingLoading = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +51,18 @@ class SettingsSupportSection extends StatelessWidget {
               subtitle: l10n.rateAppSubtitle,
               leadingIcon: Icons.star_rounded,
               accentColor: _royalGold,
-              onTap:
-                  () => getIt.get<RatingService>().rateFromSettings(
-                    getIt.get<EngagementTracker>(),
-                  ),
+              onTap: _isRatingLoading ? null : _onRateTap,
+              trailingWidget:
+                  _isRatingLoading
+                      ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: _royalGold,
+                        ),
+                      )
+                      : null,
             ),
             const SettingsDivider(),
             SettingsTile(

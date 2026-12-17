@@ -2,6 +2,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../../../generated/l10n.dart';
 import '../../../settings/domain/entities/app_currency.dart';
+import '../../domain/entities/report_date_range.dart';
 import '../../domain/entities/shop_summary_entity.dart';
 import 'pdf_palette.dart';
 import 'pdf_summary_tile.dart';
@@ -16,40 +17,42 @@ class PdfShopSummarySections {
     AppCurrency currency,
     S l10n,
   ) {
+    final isFiltered = summary.dateRange.preset != ReportDatePreset.allTime;
+    final hasDebt = summary.netReceivables > 0;
+
     return pw.Row(
       children: [
         buildPdfSummaryTile(
-          label: l10n.totalDebtsLabel,
-          value: ReportFormattingHelpers.formatMoney(
-            summary.totalDebts,
-            currency,
-          ),
+          label: isFiltered ? l10n.periodDebtsLabel : l10n.totalDebtsLabel,
+          value: ReportFormattingHelpers.formatMoney(summary.totalDebts, currency),
           accent: PdfPalette.debtRed,
         ),
         pw.SizedBox(width: 8),
         buildPdfSummaryTile(
-          label: l10n.totalPaymentsLabel,
-          value: ReportFormattingHelpers.formatMoney(
-            summary.totalPayments,
-            currency,
-          ),
+          label: isFiltered ? l10n.periodPaymentsLabel : l10n.totalPaymentsLabel,
+          value: ReportFormattingHelpers.formatMoney(summary.totalPayments, currency),
           accent: PdfPalette.paymentGreen,
         ),
         pw.SizedBox(width: 8),
         buildPdfSummaryTile(
           label: l10n.netReceivablesLabel,
-          value: ReportFormattingHelpers.formatMoney(
-            summary.netReceivables,
-            currency,
-          ),
-          accent: PdfPalette.emerald,
+          value: ReportFormattingHelpers.formatMoney(summary.netReceivables, currency),
+          accent: hasDebt ? PdfPalette.debtRed : PdfPalette.paymentGreen,
           highlighted: true,
+          highlightBg: hasDebt ? PdfPalette.debtHighlightBg : PdfPalette.highlightBg,
         ),
       ],
     );
   }
 
-  static pw.Widget clientCountsRow(ShopSummaryEntity summary, S l10n) {
+  static pw.Widget clientCountsRow(
+    ShopSummaryEntity summary,
+    AppCurrency currency,
+    S l10n,
+  ) {
+    final isFiltered = summary.dateRange.preset != ReportDatePreset.allTime;
+    final movePositive = summary.netPeriodMovement > 0;
+
     return pw.Row(
       children: [
         buildPdfSummaryTile(
@@ -61,13 +64,19 @@ class PdfShopSummarySections {
         buildPdfSummaryTile(
           label: l10n.settledClientsLabel,
           value: '${summary.settledClientsCount}',
-          accent: PdfPalette.mint,
+          accent: PdfPalette.paymentGreen,
         ),
         pw.SizedBox(width: 8),
         buildPdfSummaryTile(
-          label: l10n.total,
-          value: '${summary.clients.length}',
-          accent: PdfPalette.emerald,
+          label: isFiltered ? l10n.netPeriodMovementLabel : l10n.total,
+          value:
+              isFiltered
+                  ? ReportFormattingHelpers.formatMoney(summary.netPeriodMovement, currency)
+                  : '${summary.clients.length}',
+          accent:
+              isFiltered
+                  ? (movePositive ? PdfPalette.debtRed : PdfPalette.paymentGreen)
+                  : PdfPalette.mint,
         ),
       ],
     );

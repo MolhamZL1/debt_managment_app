@@ -36,7 +36,7 @@ class ExportReportCubit extends Cubit<ExportReportState> {
       final nextState =
           clientId != null
               ? await _exportClient(action, clientId, format, dateRange, exportContext, l10n)
-              : await _exportShopSummary(action, format, exportContext, l10n);
+              : await _exportShopSummary(action, format, dateRange, exportContext, l10n);
       emit(nextState);
     } catch (e) {
       emit(ExportReportError(e.toString()));
@@ -74,10 +74,11 @@ class ExportReportCubit extends Cubit<ExportReportState> {
   Future<ExportReportState> _exportShopSummary(
     ExportActionKind action,
     ReportFormat format,
+    ReportDateRange dateRange,
     ReportExportContext exportContext,
     S l10n,
   ) async {
-    final dataRes = await _reportsRepo.getShopSummary();
+    final dataRes = await _reportsRepo.getShopSummary(dateRange: dateRange);
     return dataRes.fold((f) => ExportReportError(f.errMessage), (summary) async {
       final fileRes = await _reportsRepo.exportShopSummary(
         summary: summary,

@@ -69,12 +69,10 @@ class _ExportReportSheetBodyState extends State<ExportReportSheetBody> {
                 Text(l10n.reportFormat, style: labelStyle),
                 const SizedBox(height: 8),
                 ExportFormatSelector(selected: _format, enabled: !isBusy, onChanged: (v) => setState(() => _format = v)),
-                if (_isClient) ...[
-                  const SizedBox(height: 18),
-                  Text(l10n.dateRange, style: labelStyle),
-                  const SizedBox(height: 8),
-                  ExportDateRangeSelector(selectedRange: _dateRange, enabled: !isBusy, onChanged: (r) => setState(() => _dateRange = r)),
-                ],
+                const SizedBox(height: 18),
+                Text(l10n.dateRange, style: labelStyle),
+                const SizedBox(height: 8),
+                ExportDateRangeSelector(selectedRange: _dateRange, enabled: !isBusy, onChanged: (r) => setState(() => _dateRange = r)),
                 const SizedBox(height: 22),
                 ExportActionsSection(
                   activeLoadingAction: loadingAction,

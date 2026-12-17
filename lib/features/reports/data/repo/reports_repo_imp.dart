@@ -31,11 +31,7 @@ class ReportsRepoImp implements ReportsRepo {
       final clientRow = await _reportQueries.getClientInfo(clientId);
       final ledgerRows = await _reportQueries.getClientLedgerAsc(clientId);
       return Right(
-        ClientStatementModel.fromDatabaseRows(
-          clientRow: clientRow,
-          ledgerRows: ledgerRows,
-          dateRange: dateRange,
-        ),
+        ClientStatementModel.fromDatabaseRows(clientRow: clientRow, ledgerRows: ledgerRows, dateRange: dateRange),
       );
     } catch (e) {
       return Left(ServerFailure(errMessage: e.toString()));
@@ -43,10 +39,13 @@ class ReportsRepoImp implements ReportsRepo {
   }
 
   @override
-  Future<Either<Failure, ShopSummaryEntity>> getShopSummary() async {
+  Future<Either<Failure, ShopSummaryEntity>> getShopSummary({
+    ReportDateRange dateRange = const ReportDateRange.allTime(),
+  }) async {
     try {
       final rows = await _reportQueries.getAllClientsSummary();
-      return Right(ShopSummaryModel.fromDatabaseRows(rows));
+      final txRows = dateRange.preset == ReportDatePreset.allTime ? const <Map<String, dynamic>>[] : await _reportQueries.getAllTransactions();
+      return Right(ShopSummaryModel.fromDatabaseRows(rows, transactionRows: txRows, dateRange: dateRange));
     } catch (e) {
       return Left(ServerFailure(errMessage: e.toString()));
     }
@@ -60,13 +59,14 @@ class ReportsRepoImp implements ReportsRepo {
     required ReportExportContext exportContext,
   }) async {
     try {
-      final path = await _exportRunner.writeClientStatement(
-        statement: statement,
-        dateRange: dateRange,
-        format: format,
-        exportContext: exportContext,
+      return Right(
+        await _exportRunner.writeClientStatement(
+          statement: statement,
+          dateRange: dateRange,
+          format: format,
+          exportContext: exportContext,
+        ),
       );
-      return Right(path);
     } catch (e) {
       return Left(ServerFailure(errMessage: e.toString()));
     }
@@ -79,12 +79,13 @@ class ReportsRepoImp implements ReportsRepo {
     required ReportExportContext exportContext,
   }) async {
     try {
-      final path = await _exportRunner.writeShopSummary(
-        summary: summary,
-        format: format,
-        exportContext: exportContext,
+      return Right(
+        await _exportRunner.writeShopSummary(
+          summary: summary,
+          format: format,
+          exportContext: exportContext,
+        ),
       );
-      return Right(path);
     } catch (e) {
       return Left(ServerFailure(errMessage: e.toString()));
     }

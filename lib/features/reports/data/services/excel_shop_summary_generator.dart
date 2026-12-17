@@ -37,7 +37,7 @@ class ExcelShopSummaryGenerator {
       l10n: l10n,
     );
 
-    const widths = [24.0, 18.0, 14.0, 18.0, 16.0, 12.0];
+    const widths = [24.0, 18.0, 14.0, 15.0, 15.0, 16.0, 16.0, 12.0];
     for (var col = 0; col < widths.length; col++) {
       workbook.sheet.setColumnWidth(col, widths[col]);
     }

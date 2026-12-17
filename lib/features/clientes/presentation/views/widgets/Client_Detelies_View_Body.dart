@@ -9,14 +9,9 @@ import 'ClientDetailsHeaderCard.dart';
 import 'client_sliver_tab_bar_delegate.dart';
 
 class ClientDeteliesViewBody extends StatelessWidget {
-  const ClientDeteliesViewBody({
-    super.key,
-    required this.clientEntity,
-    this.onEdit,
-  });
+  const ClientDeteliesViewBody({super.key, required this.clientEntity});
 
   final ClientEntity clientEntity;
-  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -27,19 +22,16 @@ class ClientDeteliesViewBody extends StatelessWidget {
         headerSliverBuilder:
             (context, _) => [
               SliverToBoxAdapter(
-                child: ClientDetailsHeaderCard(
-                  clientEntity: clientEntity,
-                  onEdit: onEdit,
-                ),
+                child: ClientDetailsHeaderCard(clientEntity: clientEntity),
               ),
               SliverPersistentHeader(
                 pinned: true,
                 delegate: ClientSliverTabBarDelegate(
                   TabBar(
                     tabs: [
+                      Tab(text: l10n.accountStatement),
                       Tab(text: l10n.debts),
                       Tab(text: l10n.payments),
-                      Tab(text: l10n.accountStatement),
                     ],
                   ),
                 ),
@@ -47,13 +39,13 @@ class ClientDeteliesViewBody extends StatelessWidget {
             ],
         body: TabBarView(
           children: [
-            DebtsClientView(clientId: clientEntity.id),
-            PaidClientsView(clientId: clientEntity.id),
             TransactionClientsView(
               clientId: clientEntity.id,
               clientName: clientEntity.name,
               clientPhone: clientEntity.phoneNumber,
             ),
+            DebtsClientView(clientId: clientEntity.id),
+            PaidClientsView(clientId: clientEntity.id),
           ],
         ),
       ),

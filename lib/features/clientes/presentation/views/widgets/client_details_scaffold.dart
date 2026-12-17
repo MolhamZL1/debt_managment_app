@@ -65,7 +65,6 @@ class _ClientDetailsScaffoldState extends State<ClientDetailsScaffold> {
             body: ClientDetailsBodyView(
               clientId: widget.clientId,
               isDeleting: isDeleting,
-              onEdit: (c) => _editClient(context, c),
             ),
           ),
         );

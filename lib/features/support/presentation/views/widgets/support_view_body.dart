@@ -18,7 +18,6 @@ class SupportViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = S.maybeOf(context);
     return BlocListener<BuySupportCubit, BuySupportState>(
       listener: _onPurchaseStateChanged,
       child: SingleChildScrollView(
@@ -42,10 +41,6 @@ class SupportViewBody extends StatelessWidget {
                   SupportProductsList(products: products),
                 FetchSupportProductsInitial() => const SizedBox.shrink(),
               },
-            ),
-            TextButton(
-              onPressed: () => context.read<BuySupportCubit>().restorePurchases(),
-              child: Text(l10n?.restorePurchases ?? 'استعادة المشتريات السابقة'),
             ),
           ],
         ),

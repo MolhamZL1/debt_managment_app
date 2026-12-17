@@ -171,10 +171,14 @@
       "to": {}
     }
   },
-  "totalDebtsLabel": "Total debts",
-  "totalPaymentsLabel": "Total payments",
-  "netBalanceLabel": "Remaining net balance",
-  "netReceivablesLabel": "Net receivables",
+  "totalDebtsLabel": "Total Debts",
+  "totalPaymentsLabel": "Total Payments",
+  "netBalanceLabel": "Remaining Debt",
+  "netReceivablesLabel": "Total Remaining Debt",
+  "periodDebtsLabel": "Period Debts",
+  "periodPaymentsLabel": "Period Payments",
+  "netPeriodMovementLabel": "Net Period Movement",
+  "currentDebtColumn": "Remaining Debt",
   "settledClientsLabel": "Settled clients",
   "dateColumn": "Date",
   "typeColumn": "Type",
@@ -217,6 +221,16 @@
   "supportPromptBody": "Has Sajilha saved you time? Your small support helps us continuously improve the app",
   "supportPromptAction": "Support App Development",
   "maybeLater": "Maybe later",
-  "restorePurchases": "Restore previous purchases",
-  "supportThankYou": "Thank you for supporting Sajilha!"
+  "supportThankYou": "Thank you for supporting Sajilha!",
+  "sendPaymentReminder": "Send Payment Reminder",
+  "clientAlreadySettled": "This customer has already settled their debt.",
+  "paymentReminderFailed": "Unable to send the reminder right now.",
+  "paymentReminderMessage": "Hello {name},\nThis is a friendly reminder from {appName} that your remaining debt balance is {amount}.\nThank you for your cooperation.",
+  "@paymentReminderMessage": {
+    "placeholders": {
+      "name": {},
+      "appName": {},
+      "amount": {}
+    }
+  }
 }

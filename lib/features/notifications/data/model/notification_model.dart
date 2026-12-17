@@ -12,6 +12,7 @@ class NotificationModel extends NotificationEntity {
     super.clientId,
     super.clientName,
     super.daysSince,
+    super.remainingBalance,
   });
 
   factory NotificationModel.fromOverdueClient(
@@ -22,6 +23,7 @@ class NotificationModel extends NotificationEntity {
     final clientId = map['id'] as int;
     final clientName = map['name'] as String;
     final daysSince = map['days_since'] as int;
+    final remaining = (map['remaining'] as num?)?.toDouble();
 
     return NotificationModel(
       id: idOffset + clientId,
@@ -32,6 +34,7 @@ class NotificationModel extends NotificationEntity {
       clientId: clientId,
       clientName: clientName,
       daysSince: daysSince,
+      remainingBalance: remaining,
     );
   }
 }

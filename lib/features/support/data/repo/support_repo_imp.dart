@@ -65,17 +65,4 @@ class SupportRepoImp implements SupportRepo {
       return const Left(ServerFailure(errMessage: 'حدث خطأ أثناء بدء عملية الشراء.'));
     }
   }
-
-  @override
-  Future<Either<Failure, void>> restorePurchases() async {
-    try {
-      if (!await supportPurchaseService.isAvailable()) {
-        return const Left(ServerFailure(errMessage: 'خدمة الشراء غير متاحة حالياً.'));
-      }
-      await supportPurchaseService.restorePurchases();
-      return const Right(null);
-    } catch (_) {
-      return const Left(ServerFailure(errMessage: 'تعذر استعادة المشتريات السابقة.'));
-    }
-  }
 }

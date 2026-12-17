@@ -52,10 +52,12 @@ class ExcelStatementSections {
     ExcelWorkbookHelper.writeMetaPair(sheet, row, 2, l10n.currencyColumn, currencyCode, isRtl);
     row += 2;
 
-    final balanceColor = statement.netBalance > 0 ? ExcelColors.debtText : ExcelColors.emeraldBg;
-    ExcelWorkbookHelper.writeSummaryPair(sheet, row, 0, l10n.totalDebtsLabel, statement.totalDebts, ExcelColors.debtText, isRtl);
+    final hasDebt = statement.netBalance > 0;
+    final balanceColor = hasDebt ? ExcelColors.debtText : ExcelColors.paymentText;
+    final balanceBg = hasDebt ? ExcelColors.debtSummaryBg : ExcelColors.summaryBg;
+    ExcelWorkbookHelper.writeSummaryPair(sheet, row, 0, l10n.totalDebtsLabel, statement.totalDebts, ExcelColors.debtText, isRtl, background: ExcelColors.debtSummaryBg);
     ExcelWorkbookHelper.writeSummaryPair(sheet, row, 2, l10n.totalPaymentsLabel, statement.totalPayments, ExcelColors.paymentText, isRtl);
-    ExcelWorkbookHelper.writeSummaryPair(sheet, row, 4, l10n.netBalanceLabel, statement.netBalance, balanceColor, isRtl);
+    ExcelWorkbookHelper.writeSummaryPair(sheet, row, 4, l10n.netBalanceLabel, statement.netBalance, balanceColor, isRtl, background: balanceBg);
     return row + 2;
   }
 }
